@@ -1,0 +1,7 @@
+population,n_per_group,kpi,baseline_b,mde_abs,mde_rel_pct
+Test period (Jun-Sep),2982,Conversion,0.1824,0.0288,15.8
+Test period (Jun-Sep),2982,ARPU,16.8048,5.5903,33.3
+Test period (Jun-Sep),2982,Active days,23.6113,1.6673,7.1
+Pre-test (Jan-May),1021,Conversion,0.1704,0.0491,28.8
+Pre-test (Jan-May),1021,ARPU,10.8767,7.7921,71.6
+Pre-test (Jan-May),1021,Active days,16.8178,2.2586,13.4

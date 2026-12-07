@@ -1,0 +1,7 @@
+check,test,statistic,df,p_value,balanced
+"Group sizes, all players (expected 50/50)",Chi-squared,0.63,1,0.426,TRUE
+"Group sizes, players active in the test",Chi-squared,0.86,1,0.354,TRUE
+Age,Welch t-test,0.94,6029.01,0.348,TRUE
+Sex,Chi-squared,1.12,1,0.29,TRUE
+Country,Chi-squared,4.46,4,0.348,TRUE
+Sign-up before / during the test,Chi-squared,1.56,1,0.212,TRUE

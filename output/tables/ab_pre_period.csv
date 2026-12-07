@@ -1,0 +1,16 @@
+family,kpi,test,n_a,n_b,value_a,value_a_low,value_a_high,value_b,value_b_low,value_b_high,diff,ci_low,ci_high,lift_pct,lift_ci_low,lift_ci_high,p_value,p_robust,odds_ratio,effect_size,effect_measure,magnitude,p_holm,significant
+Boost,Boost success rate,"Binomial GLM, robust SE (bootstrap CI)",152,174,0.3945,0.3622,0.4306,0.4198,0.3794,0.4617,-0.0253,-0.0789,0.0308,-6,-18.8,7.3,0.371,,0.9006,-0.0514,Cohen's h,negligible,1,FALSE
+Boost,Boost usage rate,"Binomial GLM, robust SE (bootstrap CI)",1027,1021,0.0784,0.0586,0.1002,0.085,0.0633,0.1115,-0.0066,-0.0395,0.0242,-7.8,-46.5,28.5,0.68,,0.9153,-0.0242,Cohen's h,negligible,1,FALSE
+Boost,Players using a boost,Two-proportion z-test,1027,1021,0.148,0.1276,0.171,0.1704,0.1486,0.1947,-0.0224,-0.0541,0.0093,-13.2,-31.7,5.4,0.166,,0.8456,-0.0613,Cohen's h,negligible,1,FALSE
+Difficulty,Success rate without boost,"Binomial GLM, robust SE (bootstrap CI)",1002,988,0.2827,0.2705,0.2951,0.2895,0.2802,0.2994,-0.0069,-0.0231,0.0091,-2.4,-8,3.2,0.383,,0.9669,-0.0152,Cohen's h,negligible,1,FALSE
+Difficulty,Overall success rate,"Binomial GLM, robust SE (bootstrap CI)",1027,1021,0.2914,0.2797,0.3029,0.3006,0.291,0.3112,-0.0092,-0.0251,0.0066,-3.1,-8.3,2.2,0.255,,0.9569,-0.0201,Cohen's h,negligible,1,FALSE
+Difficulty,Abandon rate,"Binomial GLM, robust SE (bootstrap CI)",1027,1021,0.0707,0.0634,0.0788,0.0642,0.0571,0.072,0.0065,-0.0045,0.0171,10.1,-7,26.6,0.232,,1.1085,0.0258,Cohen's h,negligible,1,FALSE
+Monetisation,Conversion (share of payers),Two-proportion z-test,1027,1021,0.148,0.1276,0.171,0.1704,0.1486,0.1947,-0.0224,-0.0541,0.0093,-13.2,-31.7,5.4,0.166,,0.8456,-0.0613,Cohen's h,negligible,1,FALSE
+Monetisation,ARPU,Welch t-test (bootstrap CI),1027,1021,8.3246,5.8746,10.7745,10.8767,7.0193,14.7341,-2.5522,-7.3102,2.0356,-23.5,-67.2,18.7,0.273,0.174,,-0.0485,Cohen's d,negligible,1,FALSE
+Monetisation,ARPPU,Welch t-test (bootstrap CI),152,174,56.2456,41.765,70.7262,63.8226,42.7342,84.911,-7.5771,-31.692,16.2222,-11.9,-49.7,25.4,0.559,0.855,,-0.0631,Cohen's d,negligible,1,FALSE
+Monetisation,Purchases per player,Welch t-test (bootstrap CI),1027,1021,0.6495,0.4655,0.8335,0.8678,0.5861,1.1495,-0.2183,-0.569,0.1016,-25.2,-65.6,11.7,0.203,0.155,,-0.0563,Cohen's d,negligible,1,FALSE
+Engagement,Active days,Welch t-test (bootstrap CI),1027,1021,17.2269,16.1669,18.2869,16.8178,15.6997,17.9359,0.409,-1.0408,1.9983,2.4,-6.2,11.9,0.602,0.0914,,0.023,Cohen's d,negligible,1,FALSE
+Engagement,Sessions,Welch t-test (bootstrap CI),1027,1021,17.9542,16.8375,19.071,17.5093,16.3337,18.685,0.4449,-1.2005,2.0167,2.5,-6.9,11.5,0.59,0.0911,,0.0238,Cohen's d,negligible,1,FALSE
+Engagement,Playtime (min),Welch t-test (bootstrap CI),1027,1021,46.8603,42.3134,51.4072,45.434,41.0245,49.8436,1.4262,-5.0656,7.9166,3.1,-11.1,17.4,0.659,0.117,,0.0195,Cohen's d,negligible,1,FALSE
+Engagement,Level attempts,Welch t-test (bootstrap CI),1027,1021,48.7887,44.23,53.3474,47.3546,42.8977,51.8114,1.4342,-4.8619,7.9469,3,-10.3,16.8,0.659,0.0955,,0.0195,Cohen's d,negligible,1,FALSE
+Progression,Levels cleared,Welch t-test (bootstrap CI),1027,1021,14.2181,13.1754,15.2608,14.2351,13.1229,15.3472,-0.017,-1.5002,1.4997,-0.1,-10.5,10.5,0.983,0.233,,-0.001,Cohen's d,negligible,1,FALSE
