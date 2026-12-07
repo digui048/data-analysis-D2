@@ -1,0 +1,7 @@
+period,test_group,active_players,sessions,sessions_per_player,avg_session_min,active_days_per_player
+pre,A,1027,18439,17.95,2.61,17.23
+pre,B,1021,17877,17.51,2.59,16.82
+test,A,2982,59914,20.09,3.06,19.43
+test,B,3054,74970,24.55,3.48,23.61
+post,A,6418,120447,18.77,3.48,18.08
+post,B,6516,140485,21.56,3.92,20.72

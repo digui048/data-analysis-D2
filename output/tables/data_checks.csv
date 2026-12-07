@@ -1,0 +1,24 @@
+check,ok,detail
+rows players,TRUE,13940 (expected 13940)
+rows player_month,TRUE,47985 (expected 47985)
+rows daily,TRUE,727 (expected 727)
+rows level_stats,TRUE,2050 (expected 2050)
+rows transactions,TRUE,26029 (expected 26029)
+unique player_id in players,TRUE,
+unique player + month in player_month,TRUE,
+unique day + group in daily,TRUE,
+unique key in level_stats,TRUE,
+unique transaction_id,TRUE,
+groups are only A / B,TRUE,
+periods are only pre / test / post,TRUE,
+no missing numbers in player_month,TRUE,
+no missing prices,TRUE,
+no missing revenue in daily,TRUE,
+revenue total,TRUE,"360,193.71"
+transactions total,TRUE,26029
+level attempts total,TRUE,1553163
+boosted attempts total,TRUE,193491
+sessions total,TRUE,432132
+same group in player_month,TRUE,
+same group in transactions,TRUE,
+period matches month,TRUE,

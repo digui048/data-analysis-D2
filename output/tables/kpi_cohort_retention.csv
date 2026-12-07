@@ -1,0 +1,7 @@
+join_period,test_group,new_players,d1_retention_pct,d7_retention_pct,d30_retention_pct
+pre,A,1027,23.86,23.76,26.19
+pre,B,1021,25.47,24.39,26.44
+test,A,2084,25.86,24.81,23.37
+test,B,2180,25.87,25.14,25.69
+post,A,3812,26.98,24.82,27.94
+post,B,3816,25.02,25.45,26.45
