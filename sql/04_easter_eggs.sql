@@ -164,7 +164,9 @@ order by hour_of_day;
 
 
 -- ---------------------------------------------------------------------
--- 12. Difficulty curve: level 1 is harder than level 2
+-- 12. Difficulty curve is not smooth: level 1 (38% success) is harder
+--     than level 2 (46%), and level 3 is a spike (24%) before it settles
+--     around 35% from level 4 on
 -- ---------------------------------------------------------------------
 select
     level_number,
