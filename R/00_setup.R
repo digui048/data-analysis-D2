@@ -128,6 +128,14 @@ save_table <- function(df, name) {
 # Division that returns NA instead of Inf / NaN when the denominator is 0
 safe_div <- function(num, den) ifelse(den > 0, num / den, NA_real_)
 
+# Rounds halves away from zero, like MySQL. R's round() sends an exact half
+# to the even digit (round(25.985, 2) = 25.98, MySQL gives 25.99), so the
+# tables that are compared with SQL use this one.
+round_sql <- function(x, digits = 0) {
+  m <- 10^digits
+  sign(x) * floor(abs(x) * m + 0.5 + 1e-9) / m
+}
+
 # Formatting for printed results and report tables
 fmt_p   <- function(p) ifelse(p < 0.001, "< 0.001", formatC(p, format = "f", digits = 3))
 fmt_pct <- function(x, digits = 1) paste0(formatC(100 * x, format = "f", digits = digits), "%")

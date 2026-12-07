@@ -162,7 +162,7 @@ lv as (
     group by session_month, test_group
 ),
 tr as (
-    select session_month, test_group, sum(price) as revenue
+    select session_month, test_group, count(distinct player_id) as payers, sum(price) as revenue
     from transactions_clean
     group by session_month, test_group
 )
@@ -174,8 +174,11 @@ select
     lv.boost_success_pct,
     lv.no_boost_success_pct,
     lv.avg_level_played,
+    coalesce(tr.payers, 0) as payers,
     coalesce(tr.revenue, 0) as revenue,
-    round(coalesce(tr.revenue, 0) / se.active_players, 2) as arpu
+    round(100 * coalesce(tr.payers, 0) / se.active_players, 2) as conversion_pct,
+    round(coalesce(tr.revenue, 0) / se.active_players, 2) as arpu,
+    round(tr.revenue / tr.payers, 2) as arppu
 from se
 left join lv on lv.session_month = se.session_month and lv.test_group = se.test_group
 left join tr on tr.session_month = se.session_month and tr.test_group = se.test_group
@@ -276,3 +279,40 @@ join users_clean u on u.user_id = l.player_id
 where l.period = 'test'
 group by u.sex, l.test_group
 order by u.sex, l.test_group;
+
+
+-- ---------------------------------------------------------------------
+-- 11. Daily monetisation by group (daily version of queries 5 and 7)
+--     One row per day and group, for the days with at least one session.
+--     dau            : players with at least one session that day
+--     payers         : players with at least one purchase that day
+--     conversion_pct : payers / dau
+--     arpu           : revenue / dau     (revenue per daily active user,
+--                                         also called ARPDAU)
+--     arppu          : revenue / payers  (NULL on days without payers)
+--     Purchases are dated by the session they belong to, like the
+--     sessions, so payers are always a subset of the active players.
+-- ---------------------------------------------------------------------
+with se as (
+    select session_date, test_group, period, count(distinct player_id) as dau
+    from sessions_clean
+    group by session_date, test_group, period
+),
+tr as (
+    select session_date, test_group, count(distinct player_id) as payers, sum(price) as revenue
+    from transactions_clean
+    group by session_date, test_group
+)
+select
+    se.session_date as day,
+    se.test_group,
+    se.period,
+    se.dau,
+    coalesce(tr.payers, 0) as payers,
+    coalesce(tr.revenue, 0) as revenue,
+    round(100 * coalesce(tr.payers, 0) / se.dau, 2) as conversion_pct,
+    round(coalesce(tr.revenue, 0) / se.dau, 3) as arpu,
+    round(tr.revenue / tr.payers, 2) as arppu
+from se
+left join tr on tr.session_date = se.session_date and tr.test_group = se.test_group
+order by se.session_date, se.test_group;

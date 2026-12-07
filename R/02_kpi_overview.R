@@ -11,6 +11,7 @@
 #   kpi_gameplay.csv          query 4
 #   kpi_monetisation.csv      query 5
 #   kpi_monthly.csv           query 7
+#   kpi_daily.csv             query 11
 #   kpi_period_retention.csv  query 8
 #   kpi_cohort_retention.csv  query 9
 #   kpi_overview.csv          main KPIs side by side, A vs B, per period
@@ -112,11 +113,30 @@ kpi_monthly <- player_month %>%
     boost_success_pct    = round(100 * sum(boost_successes) / sum(boost_attempts), 2),
     no_boost_success_pct = round(100 * (sum(successes) - sum(boost_successes)) /
                                    (sum(attempts) - sum(boost_attempts)), 2),
+    payers               = sum(revenue > 0),
+    conversion_pct       = round(100 * sum(revenue > 0) / n(), 2),
     arpu                 = round(sum(revenue) / n(), 2),
+    arppu                = round(sum(revenue) / sum(revenue > 0), 2),
     revenue              = round(sum(revenue), 2)
   ) %>%
   ungroup() %>%
   arrange(month, test_group)
+
+
+# ---------------------------------------------------------------------
+# Query 11. Daily monetisation (conversion, ARPU and ARPPU per day)
+#   Only days with sessions; ARPPU is NA on days without payers.
+# ---------------------------------------------------------------------
+kpi_daily <- daily %>%
+  filter(dau > 0) %>%
+  transmute(
+    day, test_group, period, dau, payers,
+    revenue        = round_sql(revenue, 2),
+    conversion_pct = round_sql(100 * payers / dau, 2),
+    arpu           = round_sql(revenue / dau, 3),
+    arppu          = if_else(payers > 0, round_sql(revenue / payers, 2), NA_real_)
+  ) %>%
+  arrange(day, test_group)
 
 
 # ---------------------------------------------------------------------
@@ -185,6 +205,7 @@ save_table(kpi_engagement, "kpi_engagement")
 save_table(kpi_gameplay, "kpi_gameplay")
 save_table(kpi_monetisation, "kpi_monetisation")
 save_table(kpi_monthly, "kpi_monthly")
+save_table(kpi_daily, "kpi_daily")
 save_table(kpi_period_retention, "kpi_period_retention")
 save_table(kpi_cohort_retention, "kpi_cohort_retention")
 save_table(kpi_overview, "kpi_overview")
