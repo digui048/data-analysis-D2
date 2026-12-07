@@ -7,12 +7,14 @@ Statistical analysis of the A/B test. Open `data-analysis-D2.Rproj` in RStudio (
 | `00_setup.R` | Packages (installed if missing), paths, test dates, plot style and helpers | - |
 | `01_load_data.R` | Loads the 5 exports, runs the consistency checks and builds `player_period` and `test_players` | `tables/data_checks.csv` |
 | `02_kpi_overview.R` | KPI tables by group and period, by month and by day, same as `sql/02_kpis.sql` (both must give the same numbers) | `tables/kpi_*.csv` |
-| `03_eda.R` | Exploratory analysis: growth, players, difficulty curve, revenue | `figures/eda_*` |
+| `03_eda.R` | Exploratory analysis of the whole game: players by country, sex and age, launch dates and daily growth, difficulty curve and level funnel, revenue by price point and how concentrated it is | `tables/eda_*`, `figures/eda_*` |
 | `functions_stats.R` | Shared test functions used by 04, 05 and 06 (sourced by them, not run on its own) | - |
 | `04_ab_test.R` | A/B tests on the test period: balance and pre-period (A/A) checks, p-values with Holm correction, confidence intervals, effect sizes, level-adjusted odds ratio and minimum detectable effects | `tables/ab_*`, `figures/ab_*` |
 | `05_time_effects.R` | Pre / test / post difference-in-differences, monthly tests, daily evolution of DAU, conversion, ARPU and ARPPU with tests on the daily gap, trend inside the test, net revenue after the reset and boost stockpiling | `tables/time_*`, `figures/time_*` |
-| `06_segments.R` | Effect by country, sex, age and level | `tables/seg_*`, `figures/seg_*` |
-| `07_easter_eggs.R` | Data anomalies and unexpected findings | `tables/egg_*`, `figures/egg_*` |
+| `06_segments.R` | Test effect by country, sex, age group and sign-up date (before or during the test), with Holm correction inside each KPI and a Wald test of the group x segment interaction; the Bulgaria case (pre / test / post) and the effect without Bulgaria; boost success by level band | `tables/seg_*`, `figures/seg_*` |
+| `07_easter_eggs.R` | Data anomalies and unexpected findings, with a test where it applies (purchases by hour, active players by weekday, D1 / D7 / D30 retention). `egg_summary.csv` lists every finding with its evidence and impact, including the ones found only in `sql/04_easter_eggs.sql` | `tables/egg_*`, `figures/egg_*` |
+
+In every figure blue is group A and orange is group B. Figures of the whole game, not split by group, use a neutral grey-blue, so the two group colours never mean anything else.
 
 `01_load_data.R` stops with an error if any check fails (wrong number of rows, totals that do not match between exports, missing values...). The most common cause is exporting from DBeaver with `,` as decimal separator.
 
@@ -41,3 +43,5 @@ The unit of analysis is always the **player**: attempts of the same player are n
 Bootstrap uses 2,000 resamples and `set.seed(2020)` (set in `00_setup.R`), so the results are reproducible. `05_time_effects.R` also fits `lm(y ~ group * period)` with standard errors clustered by player for the difference-in-differences.
 
 The time series are shown **by day** (one value per day and group, with a 7-day moving average). In `05_time_effects.R` each day is a paired observation (A and B on the same day): the mean daily gap per period uses Newey-West standard errors (7 lags) because consecutive days are correlated, with a Wilcoxon signed-rank test as robust check. The same players appear on many days, so these daily tests complement the player-level tests, they do not replace them.
+
+In `06_segments.R` the same functions are run inside each segment, and the Holm correction is applied within each KPI (all the segments of one KPI form one family). A segment with a significant lift does not prove that the effect is different there, so the script also fits `group * segment` and tests the interaction with a Wald test on robust (HC0) standard errors: that is the test that says whether the effect really changes across segments. `07_easter_eggs.R` uses a chi-square test against a flat distribution for purchases by hour, Kruskal-Wallis for active players by weekday and McNemar for D1 vs D30 retention of the same players.

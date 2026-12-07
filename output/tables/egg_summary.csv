@@ -1,0 +1,17 @@
+id,finding,evidence,impact,source
+1,Column names stored as a data row,"The first row of users, sessions and transactions repeats the header (dates 0000-00-00, ids 0)",Removed in the cleaning step,sql/04_easter_eggs.sql (1)
+2,The same person registered twice,Users 340 and 4240 share name and e-mail but have different age and country (both group B),Kept: two rows do not change any result; shows there is no unique-user check,sql/04_easter_eggs.sql (2)
+3,Referral system never used,"Invided_By_ID (misspelled) is -1 for all 13,940 players",Column ignored,sql/04_easter_eggs.sql (3)
+4,Players who signed up but never played,"108 players without sessions (A 60, B 48; difference p = 0.26)","Outside the A/B comparison, which only uses players active in the test; balanced between groups","R 07 (1), sql (4)"
+5,Players still split into A / B after the test,"7,628 players who joined after the reset still got group A or B","Not part of the test; used as a placebo group (A = B as expected, 05_time_effects.R)","R 07 (2), sql (5)"
+6,Level attempts of 0 seconds,"7,545 attempts last 0 s and 1,621 of them are a Success","Kept (0.5% of attempts); logging problem, it does not depend on the group",sql/04_easter_eggs.sql (6)
+7,Sessions of 0 seconds and overlapping sessions,596 sessions of 0 s; 100 sessions start before the previous session of the same player ended,Kept; too few to change the KPIs,sql/04_easter_eggs.sql (7)
+8,Players skipping levels or going back,"11,303 attempts jump over levels and 6,943 go back to a lower level","Progression measured with levels cleared and the highest level, not with consecutive levels",sql/04_easter_eggs.sql (8)
+9,Purchases after the session ended,"59.79% of purchases (15,563) have a time after the end of their session, up to 18 min later","Every purchase is dated by its session, so periods and days are consistent","R 07 (3), sql (9)"
+10,Boosts used much more than bought,"69,182 sessions use a boost but only 26,029 have a purchase; every session with a purchase uses a boost",Players keep boosts between sessions: basis of the stockpiling analysis in 05_time_effects.R,sql/04_easter_eggs.sql (10)
+11,No daily or weekly rhythm,"Purchases per hour between 3.9% and 4.4% of the total (uniform = 4.2%, chi-square p = 0.65); active players per weekday within 1.5% of the weekly average",Data are very likely simulated; no conclusions about time of day or weekends,"R 07 (4), sql (11)"
+12,Retention does not decay,"Active 1, 7 and 30 days after sign-up: 25.6%, 24.9% and 26.0%",D1 / D7 / D30 are not informative; retention measured as activity in the next period,R 07 (5)
+13,Irregular difficulty curve,"Success without boost: level 1 38%, level 2 44%, level 3 22%, level 13 21%",Design insight: levels 3 and 13 are walls where the boost matters most,"R 03 / 07 (7), sql (12)"
+14,Staggered launch,Italy starts on 2020-02-04 and Greece on 2020-02-25; no players there in January,Player mix changes over time; effect also checked by country (06_segments.R),"R 07 (6), sql (13)"
+15,Revenue concentrated in few players,"Top 1% of payers = 14.2% of revenue, top 10% = 56.8%; one player spent 3,317.25",Revenue tests use bootstrap CIs and Mann-Whitney as robust check,"R 03 / 07 (8), sql (14)"
+16,Bulgaria: group B almost does not use boosts in the test,Boost usage in Bulgaria during the test: A 11.4% vs B 2.8% (before the test 3.7% vs 2.5%),Most of the increase in boost usage comes from Bulgaria; other results hold without it (06_segments.R),R 06 / 07 (9)
