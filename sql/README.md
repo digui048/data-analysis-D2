@@ -1,6 +1,6 @@
 # SQL
 
-MySQL 8 scripts, run in DBeaver in this order:
+MySQL 8 scripts (tested on MySQL Server 8.4), run in this order:
 
 | Script | What it does |
 |---|---|
@@ -9,28 +9,39 @@ MySQL 8 scripts, run in DBeaver in this order:
 | `02_kpis.sql` | KPI overview by group (A/B) and period (pre / test / post) for the report |
 | `03_exports.sql` | The 5 analysis tables exported to `data/processed/` |
 | `04_easter_eggs.sql` | Data quality problems and unexpected findings |
+| `export_csv.sh` | Runs the 5 queries of `03_exports.sql` and writes the CSV files |
 
-## Loading the dump
+The scripts do not name a schema: they run on the **active schema** of the editor (DBeaver / MySQL Workbench) or on the database given to the `mysql` client. We use a local MySQL server with a `delivery2` schema. The university server (`citmalumnes.upc.es`) does not let students create databases, so there the scripts have to run on your personal schema instead.
 
-The scripts do not name a schema, they run on the **active schema** of the DBeaver editor (selector in the editor toolbar). On the university server (`citmalumnes.upc.es`) we cannot create databases (`Access denied ... to database`), so each of us uses our own schema, which has the same name as the user. Our Delivery 1 tables (`UsersTable`, `SessionTable`, `PurchaseTable`, `ItemTable`) have different names, so the dump does not overwrite them.
+## 1. Load the dump
 
-1. In DBeaver, open a SQL editor on the connection and select your schema as the active one (or run `use <your_user>;`). `select database();` must return your schema, not `NULL`.
-2. Load `delivery2_data.sql` (~150 MB, it takes a few minutes through the network):
-   - DBeaver: *File* > *Open File* > `delivery2_data.sql`, check that the active schema is yours and run it with *Execute SQL Script* (Alt+X).
-   - Terminal (if the MySQL client is installed): `mysql -h citmalumnes.upc.es -u <your_user> -p <your_user> < delivery2_data.sql`
-3. Run `00_setup.sql` to check the row counts.
+```bash
+mysql -u root -p -e "create database delivery2 character set utf8mb4"
+mysql -u root -p delivery2 < delivery2_data.sql
+```
 
-On a local MySQL you can create a separate schema first (`create database delivery2; use delivery2;`) and load the dump there.
+It takes less than a minute on a local server. From DBeaver / Workbench you can also open `delivery2_data.sql` with `delivery2` as active schema and run it as a script (slower). Then run `00_setup.sql` to check the row counts.
 
-## Exporting the CSV files
+## 2. Clean the data and compute the KPIs
 
-For each query of `03_exports.sql`: run it, then in the results panel *Export data* > *CSV* with these settings:
+```bash
+mysql -u root -p delivery2 < sql/01_cleaning.sql
+mysql -u root -p --table delivery2 < sql/02_kpis.sql
+mysql -u root -p --table delivery2 < sql/04_easter_eggs.sql
+```
 
-- Delimiter `,`, header at the top, quote character `"`, quote *only when needed*
-- NULL values as empty
-- Number formatting: **no thousands separator and `.` as decimal separator** (in *Format settings*, use the `en_US` locale or disable "Use grouping")
-- Encoding UTF-8
-- Output folder `data/processed/`, file names:
+Or open each script in DBeaver / Workbench and run it as a script.
+
+## 3. Export the CSV files
+
+From the repo root (Git Bash on Windows). To avoid typing the password for every query, save it once with `mysql_config_editor`:
+
+```bash
+mysql_config_editor set --login-path=delivery2 --host=127.0.0.1 --port=3306 --user=root --password
+MYSQL="/c/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe" bash sql/export_csv.sh
+```
+
+Exporting by hand from DBeaver also works: run each query of `03_exports.sql` with *Execute* > *Export From Query* (exporting from the results panel may keep only the first 200 rows), CSV format, `,` as delimiter, header on top, empty NULLs, **"Format numbers" unchecked** (so the decimal separator is `.`), UTF-8 without BOM.
 
 | Query | File | Expected rows |
 |---|---|---|
@@ -40,4 +51,4 @@ For each query of `03_exports.sql`: run it, then in the results panel *Export da
 | EXPORT 4 | `level_stats.csv` | 2,050 |
 | EXPORT 5 | `transactions.csv` | 26,029 |
 
-If a file has a different number of rows, something went wrong in the cleaning step.
+If a file has a different number of rows, something went wrong in the cleaning step. `R/01_load_data.R` checks all of this automatically.

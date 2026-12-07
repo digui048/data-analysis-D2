@@ -9,7 +9,7 @@ On 2020-06-01 the boost power was increased for half of the players (test group 
 | Member | GitHub | Main area |
 |---|---|---|
 | Mario | [@MarioPrincesita](https://github.com/MarioPrincesita) | A/B statistical tests, time effects (R) |
-| Dídac | [@digui048](https://github.com/digui048) | Database, cleaning and KPI extraction (SQL / DBeaver) |
+| Dídac | [@digui048](https://github.com/digui048) | Database, cleaning and KPI extraction (SQL / MySQL) |
 | Ton | [@Tontito05](https://github.com/Tontito05) | Exploratory analysis, segments, data anomalies (R) |
 
 Tableau dashboards and the written report are shared by the three of us.
@@ -36,7 +36,7 @@ Period definitions used everywhere (based on the session start date):
 ## Workflow
 
 ```
-delivery2_data.sql ──► MySQL (DBeaver) ──► sql/ cleaning + KPIs ──► data/processed/*.csv
+delivery2_data.sql ──► MySQL 8.4 local ──► sql/ cleaning + KPIs ──► data/processed/*.csv
                                                                      │
                                          ┌───────────────────────────┴───────────┐
                                          ▼                                       ▼
