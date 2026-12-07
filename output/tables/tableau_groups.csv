@@ -1,0 +1,101 @@
+region,period,period_label,period_order,family,kpi,unit,test_group,group_label,players,value,ci_low,ci_high,value_label
+All countries,pre,Pre-test,1,Boost,Boost success rate,share,A,A - stronger boost,152,0.3945,0.3622,0.4306,39.5%
+All countries,pre,Pre-test,1,Boost,Boost success rate,share,B,B - control,174,0.4198,0.3794,0.4617,42.0%
+All countries,pre,Pre-test,1,Boost,Boost usage rate,share,A,A - stronger boost,1027,0.0784,0.0586,0.1002,7.8%
+All countries,pre,Pre-test,1,Boost,Boost usage rate,share,B,B - control,1021,0.085,0.0633,0.1115,8.5%
+All countries,pre,Pre-test,1,Boost,Players using a boost,share,A,A - stronger boost,1027,0.148,0.1276,0.171,14.8%
+All countries,pre,Pre-test,1,Boost,Players using a boost,share,B,B - control,1021,0.1704,0.1486,0.1947,17.0%
+All countries,pre,Pre-test,1,Difficulty,Abandon rate,share,A,A - stronger boost,1027,0.0707,0.0634,0.0788,7.1%
+All countries,pre,Pre-test,1,Difficulty,Abandon rate,share,B,B - control,1021,0.0642,0.0571,0.072,6.4%
+All countries,pre,Pre-test,1,Difficulty,Overall success rate,share,A,A - stronger boost,1027,0.2914,0.2797,0.3029,29.1%
+All countries,pre,Pre-test,1,Difficulty,Overall success rate,share,B,B - control,1021,0.3006,0.291,0.3112,30.1%
+All countries,pre,Pre-test,1,Difficulty,Success rate without boost,share,A,A - stronger boost,1002,0.2827,0.2705,0.2951,28.3%
+All countries,pre,Pre-test,1,Difficulty,Success rate without boost,share,B,B - control,988,0.2895,0.2802,0.2994,28.9%
+All countries,pre,Pre-test,1,Engagement,Active days,number,A,A - stronger boost,1027,17.2269,16.1669,18.2869,17.23
+All countries,pre,Pre-test,1,Engagement,Active days,number,B,B - control,1021,16.8178,15.6997,17.9359,16.82
+All countries,pre,Pre-test,1,Engagement,Level attempts,number,A,A - stronger boost,1027,48.7887,44.23,53.3474,48.79
+All countries,pre,Pre-test,1,Engagement,Level attempts,number,B,B - control,1021,47.3546,42.8977,51.8114,47.35
+All countries,pre,Pre-test,1,Engagement,Playtime (min),number,A,A - stronger boost,1027,46.8603,42.3134,51.4072,46.86
+All countries,pre,Pre-test,1,Engagement,Playtime (min),number,B,B - control,1021,45.434,41.0245,49.8436,45.43
+All countries,pre,Pre-test,1,Engagement,Sessions,number,A,A - stronger boost,1027,17.9542,16.8375,19.071,17.95
+All countries,pre,Pre-test,1,Engagement,Sessions,number,B,B - control,1021,17.5093,16.3337,18.685,17.51
+All countries,pre,Pre-test,1,Monetisation,ARPPU,number,A,A - stronger boost,152,56.2456,41.765,70.7262,56.25
+All countries,pre,Pre-test,1,Monetisation,ARPPU,number,B,B - control,174,63.8226,42.7342,84.911,63.82
+All countries,pre,Pre-test,1,Monetisation,ARPU,number,A,A - stronger boost,1027,8.3246,5.8746,10.7745,8.32
+All countries,pre,Pre-test,1,Monetisation,ARPU,number,B,B - control,1021,10.8767,7.0193,14.7341,10.88
+All countries,pre,Pre-test,1,Monetisation,Conversion (share of payers),share,A,A - stronger boost,1027,0.148,0.1276,0.171,14.8%
+All countries,pre,Pre-test,1,Monetisation,Conversion (share of payers),share,B,B - control,1021,0.1704,0.1486,0.1947,17.0%
+All countries,pre,Pre-test,1,Monetisation,Purchases per player,number,A,A - stronger boost,1027,0.6495,0.4655,0.8335,0.65
+All countries,pre,Pre-test,1,Monetisation,Purchases per player,number,B,B - control,1021,0.8678,0.5861,1.1495,0.87
+All countries,pre,Pre-test,1,Progression,Levels cleared,number,A,A - stronger boost,1027,14.2181,13.1754,15.2608,14.22
+All countries,pre,Pre-test,1,Progression,Levels cleared,number,B,B - control,1021,14.2351,13.1229,15.3472,14.24
+All countries,test,Test,2,Boost,Boost success rate,share,A,A - stronger boost,864,0.4537,0.429,0.4815,45.4%
+All countries,test,Test,2,Boost,Boost success rate,share,B,B - control,561,0.3032,0.2842,0.3234,30.3%
+All countries,test,Test,2,Boost,Boost usage rate,share,A,A - stronger boost,2982,0.1559,0.1378,0.1772,15.6%
+All countries,test,Test,2,Boost,Boost usage rate,share,B,B - control,3054,0.1034,0.089,0.1205,10.3%
+All countries,test,Test,2,Boost,Players using a boost,share,A,A - stronger boost,2982,0.2897,0.2737,0.3063,29.0%
+All countries,test,Test,2,Boost,Players using a boost,share,B,B - control,3054,0.1837,0.1704,0.1978,18.4%
+All countries,test,Test,2,Difficulty,Abandon rate,share,A,A - stronger boost,2982,0.0502,0.0469,0.054,5.0%
+All countries,test,Test,2,Difficulty,Abandon rate,share,B,B - control,3054,0.0404,0.0378,0.0432,4.0%
+All countries,test,Test,2,Difficulty,Overall success rate,share,A,A - stronger boost,2982,0.2513,0.2425,0.2604,25.1%
+All countries,test,Test,2,Difficulty,Overall success rate,share,B,B - control,3054,0.2253,0.2197,0.2309,22.5%
+All countries,test,Test,2,Difficulty,Success rate without boost,share,A,A - stronger boost,2637,0.2139,0.2067,0.2218,21.4%
+All countries,test,Test,2,Difficulty,Success rate without boost,share,B,B - control,2920,0.2163,0.2105,0.2222,21.6%
+All countries,test,Test,2,Engagement,Active days,number,A,A - stronger boost,2982,19.4306,18.7242,20.1369,19.43
+All countries,test,Test,2,Engagement,Active days,number,B,B - control,3054,23.6113,22.7961,24.4265,23.61
+All countries,test,Test,2,Engagement,Level attempts,number,A,A - stronger boost,2982,63.8162,59.7704,67.8621,63.82
+All countries,test,Test,2,Engagement,Level attempts,number,B,B - control,3054,87.9165,83.3191,92.5139,87.92
+All countries,test,Test,2,Engagement,Playtime (min),number,A,A - stronger boost,2982,61.4797,57.4877,65.4716,61.48
+All countries,test,Test,2,Engagement,Playtime (min),number,B,B - control,3054,85.4927,80.927,90.0585,85.49
+All countries,test,Test,2,Engagement,Sessions,number,A,A - stronger boost,2982,20.0919,19.3538,20.8299,20.09
+All countries,test,Test,2,Engagement,Sessions,number,B,B - control,3054,24.5481,23.6923,25.404,24.55
+All countries,test,Test,2,Monetisation,ARPPU,number,A,A - stronger boost,862,143.309,129.984,156.634,143.31
+All countries,test,Test,2,Monetisation,ARPPU,number,B,B - control,557,92.1399,78.8149,105.465,92.14
+All countries,test,Test,2,Monetisation,ARPU,number,A,A - stronger boost,2982,41.426,36.9273,45.9247,41.43
+All countries,test,Test,2,Monetisation,ARPU,number,B,B - control,3054,16.8048,14.0716,19.5381,16.80
+All countries,test,Test,2,Monetisation,Conversion (share of payers),share,A,A - stronger boost,2982,0.2891,0.2731,0.3056,28.9%
+All countries,test,Test,2,Monetisation,Conversion (share of payers),share,B,B - control,3054,0.1824,0.1691,0.1965,18.2%
+All countries,test,Test,2,Monetisation,Purchases per player,number,A,A - stronger boost,2982,2.7042,2.4244,2.9841,2.70
+All countries,test,Test,2,Monetisation,Purchases per player,number,B,B - control,3054,1.2459,1.058,1.4338,1.25
+All countries,test,Test,2,Progression,Levels cleared,number,A,A - stronger boost,2982,16.0382,15.378,16.6985,16.04
+All countries,test,Test,2,Progression,Levels cleared,number,B,B - control,3054,19.8039,19.0277,20.58,19.80
+All countries,test,Test,2,Retention,Active again after the test,share,A,A - stronger boost,2982,0.89,0.8783,0.9007,89.0%
+All countries,test,Test,2,Retention,Active again after the test,share,B,B - control,3054,0.8929,0.8815,0.9034,89.3%
+All countries,test,Test,2,Retention,D7 retention (joined during the test),share,A,A - stronger boost,2084,0.2481,0.23,0.2671,24.8%
+All countries,test,Test,2,Retention,D7 retention (joined during the test),share,B,B - control,2180,0.2514,0.2336,0.27,25.1%
+Bulgaria,pre,Pre-test,1,Boost,Boost usage rate,share,A,A - stronger boost,468,0.0373,0.0183,0.0597,3.7%
+Bulgaria,pre,Pre-test,1,Boost,Boost usage rate,share,B,B - control,450,0.0254,0.0114,0.0425,2.5%
+Bulgaria,pre,Pre-test,1,Monetisation,ARPU,number,A,A - stronger boost,468,1.7695,0.8769,2.6621,1.77
+Bulgaria,pre,Pre-test,1,Monetisation,ARPU,number,B,B - control,450,1.7696,0.6793,2.8599,1.77
+Bulgaria,pre,Pre-test,1,Monetisation,Conversion (share of payers),share,A,A - stronger boost,468,0.0897,0.0671,0.1191,9.0%
+Bulgaria,pre,Pre-test,1,Monetisation,Conversion (share of payers),share,B,B - control,450,0.0889,0.066,0.1188,8.9%
+Bulgaria,test,Test,2,Boost,Boost usage rate,share,A,A - stronger boost,1264,0.1144,0.0905,0.1404,11.4%
+Bulgaria,test,Test,2,Boost,Boost usage rate,share,B,B - control,1249,0.0278,0.0201,0.0363,2.8%
+Bulgaria,test,Test,2,Monetisation,ARPU,number,A,A - stronger boost,1264,17.6661,14.1618,21.1704,17.67
+Bulgaria,test,Test,2,Monetisation,ARPU,number,B,B - control,1249,2.6854,1.9298,3.4409,2.69
+Bulgaria,test,Test,2,Monetisation,Conversion (share of payers),share,A,A - stronger boost,1264,0.2199,0.198,0.2436,22.0%
+Bulgaria,test,Test,2,Monetisation,Conversion (share of payers),share,B,B - control,1249,0.1129,0.0965,0.1316,11.3%
+Bulgaria,post,Post-test,3,Boost,Boost usage rate,share,A,A - stronger boost,2509,0.0923,0.0755,0.1101,9.2%
+Bulgaria,post,Post-test,3,Boost,Boost usage rate,share,B,B - control,2601,0.0253,0.0201,0.0311,2.5%
+Bulgaria,post,Post-test,3,Monetisation,ARPU,number,A,A - stronger boost,2509,2.3596,1.8247,2.8945,2.36
+Bulgaria,post,Post-test,3,Monetisation,ARPU,number,B,B - control,2601,2.0611,1.6112,2.511,2.06
+Bulgaria,post,Post-test,3,Monetisation,Conversion (share of payers),share,A,A - stronger boost,2509,0.1084,0.0968,0.1212,10.8%
+Bulgaria,post,Post-test,3,Monetisation,Conversion (share of payers),share,B,B - control,2601,0.0992,0.0883,0.1113,9.9%
+Other countries,pre,Pre-test,1,Boost,Boost usage rate,share,A,A - stronger boost,559,0.1113,0.0814,0.1461,11.1%
+Other countries,pre,Pre-test,1,Boost,Boost usage rate,share,B,B - control,571,0.1443,0.1046,0.1947,14.4%
+Other countries,pre,Pre-test,1,Monetisation,ARPU,number,A,A - stronger boost,559,13.8126,9.4192,18.2059,13.81
+Other countries,pre,Pre-test,1,Monetisation,ARPU,number,B,B - control,571,18.054,11.259,24.8489,18.05
+Other countries,pre,Pre-test,1,Monetisation,Conversion (share of payers),share,A,A - stronger boost,559,0.1968,0.1659,0.2318,19.7%
+Other countries,pre,Pre-test,1,Monetisation,Conversion (share of payers),share,B,B - control,571,0.2347,0.2018,0.2711,23.5%
+Other countries,test,Test,2,Boost,Boost usage rate,share,A,A - stronger boost,1718,0.1891,0.1609,0.2194,18.9%
+Other countries,test,Test,2,Boost,Boost usage rate,share,B,B - control,1805,0.1617,0.1372,0.1896,16.2%
+Other countries,test,Test,2,Monetisation,ARPU,number,A,A - stronger boost,1718,58.9071,51.643,66.1712,58.91
+Other countries,test,Test,2,Monetisation,ARPU,number,B,B - control,1805,26.575,22.0327,31.1174,26.57
+Other countries,test,Test,2,Monetisation,Conversion (share of payers),share,A,A - stronger boost,1718,0.3399,0.3179,0.3627,34.0%
+Other countries,test,Test,2,Monetisation,Conversion (share of payers),share,B,B - control,1805,0.2305,0.2116,0.2505,23.1%
+Other countries,post,Post-test,3,Boost,Boost usage rate,share,A,A - stronger boost,3909,0.2086,0.1879,0.2294,20.9%
+Other countries,post,Post-test,3,Boost,Boost usage rate,share,B,B - control,3915,0.1617,0.1431,0.1802,16.2%
+Other countries,post,Post-test,3,Monetisation,ARPU,number,A,A - stronger boost,3909,17.7653,15.6694,19.8611,17.77
+Other countries,post,Post-test,3,Monetisation,ARPU,number,B,B - control,3915,21.701,19.1067,24.2953,21.70
+Other countries,post,Post-test,3,Monetisation,Conversion (share of payers),share,A,A - stronger boost,3909,0.2328,0.2198,0.2463,23.3%
+Other countries,post,Post-test,3,Monetisation,Conversion (share of payers),share,B,B - control,3915,0.2393,0.2262,0.253,23.9%
