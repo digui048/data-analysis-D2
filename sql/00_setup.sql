@@ -1,18 +1,28 @@
 -- =====================================================================
 -- 00_setup.sql
--- Create the schema and check that the dump was loaded correctly.
+-- Load the dump and check that it was loaded correctly.
+--
+-- The scripts do not name a schema: they run on the active schema of the
+-- DBeaver editor. On the university server (citmalumnes.upc.es) we
+-- cannot create databases, so we use our own schema, which has the same
+-- name as the user (e.g. mariomr2). Our Delivery 1 tables (UsersTable,
+-- SessionTable, ...) have different names, so the dump does not touch them.
 --
 -- Steps:
---   1. Run the first two statements below.
---   2. Load delivery2_data.sql into the delivery2 schema:
---        DBeaver: right click on delivery2 > Tools > Restore database
---                 (or open the file and run it with "Execute SQL Script", Alt+X)
---        Terminal: mysql -u root -p delivery2 < delivery2_data.sql
---   3. Run the checks at the end of this file.
+--   1. Select your schema as the active one (selector in the editor
+--      toolbar, or run: use <your_user>;).
+--   2. Load delivery2_data.sql into that schema:
+--        DBeaver: open delivery2_data.sql, select the schema and run it
+--                 with "Execute SQL Script" (Alt+X)
+--        Terminal: mysql -h citmalumnes.upc.es -u <your_user> -p <your_user> < delivery2_data.sql
+--   3. Run the checks below.
+--
+-- On a local MySQL you can create a separate schema first:
+--   create database if not exists delivery2;
+--   use delivery2;
 -- =====================================================================
 
-create database if not exists delivery2;
-use delivery2;
+select database() as active_schema;
 
 
 -- ---------------------------------------------------------------------

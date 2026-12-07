@@ -7,7 +7,8 @@
 -- Requires: 01_cleaning.sql
 -- =====================================================================
 
-use delivery2;
+-- Runs on the active schema (see 00_setup.sql).
+select database() as active_schema;
 
 
 -- ---------------------------------------------------------------------

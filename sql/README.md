@@ -4,7 +4,7 @@ MySQL 8 scripts, run in DBeaver in this order:
 
 | Script | What it does |
 |---|---|
-| `00_setup.sql` | Creates the `delivery2` schema, explains how to load the dump and checks the row counts |
+| `00_setup.sql` | Explains how to load the dump and checks the row counts |
 | `01_cleaning.sql` | Builds `users_clean`, `sessions_clean`, `levels_clean`, `transactions_clean` (dummy rows removed, group / period / month added) |
 | `02_kpis.sql` | KPI overview by group (A/B) and period (pre / test / post) for the report |
 | `03_exports.sql` | The 5 analysis tables exported to `data/processed/` |
@@ -12,10 +12,15 @@ MySQL 8 scripts, run in DBeaver in this order:
 
 ## Loading the dump
 
-The dump does not create the database, so create it first (`00_setup.sql`, first two lines) and then load `delivery2_data.sql` into it. The file is ~150 MB, so the DBeaver SQL editor can be slow. The fastest options are:
+The scripts do not name a schema, they run on the **active schema** of the DBeaver editor (selector in the editor toolbar). On the university server (`citmalumnes.upc.es`) we cannot create databases (`Access denied ... to database`), so each of us uses our own schema, which has the same name as the user. Our Delivery 1 tables (`UsersTable`, `SessionTable`, `PurchaseTable`, `ItemTable`) have different names, so the dump does not overwrite them.
 
-- DBeaver: right click on `delivery2` > *Tools* > *Restore database* > select `delivery2_data.sql`.
-- Terminal: `mysql -u root -p delivery2 < delivery2_data.sql`
+1. In DBeaver, open a SQL editor on the connection and select your schema as the active one (or run `use <your_user>;`). `select database();` must return your schema, not `NULL`.
+2. Load `delivery2_data.sql` (~150 MB, it takes a few minutes through the network):
+   - DBeaver: *File* > *Open File* > `delivery2_data.sql`, check that the active schema is yours and run it with *Execute SQL Script* (Alt+X).
+   - Terminal (if the MySQL client is installed): `mysql -h citmalumnes.upc.es -u <your_user> -p <your_user> < delivery2_data.sql`
+3. Run `00_setup.sql` to check the row counts.
+
+On a local MySQL you can create a separate schema first (`create database delivery2; use delivery2;`) and load the dump there.
 
 ## Exporting the CSV files
 

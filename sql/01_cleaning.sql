@@ -20,7 +20,8 @@
 -- Runtime: around 1-3 minutes (levels has 1.5M rows).
 -- =====================================================================
 
-use delivery2;
+-- Runs on the active schema (see 00_setup.sql).
+select database() as active_schema;
 
 
 -- ---------------------------------------------------------------------
