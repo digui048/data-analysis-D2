@@ -1,0 +1,19 @@
+# Raw MySQL dump (too big for GitHub)
+delivery2_data.sql
+data/raw/
+
+# R
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+
+# Office / Tableau temporary files
+~$*
+*.tmp
+tableau/*.twbr
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
