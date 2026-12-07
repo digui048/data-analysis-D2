@@ -13,6 +13,7 @@ Statistical analysis of the A/B test. Open `data-analysis-D2.Rproj` in RStudio (
 | `05_time_effects.R` | Pre / test / post difference-in-differences, monthly tests, daily evolution of DAU, conversion, ARPU and ARPPU with tests on the daily gap, trend inside the test, net revenue after the reset and boost stockpiling | `tables/time_*`, `figures/time_*` |
 | `06_segments.R` | Test effect by country, sex, age group and sign-up date (before or during the test), with Holm correction inside each KPI and a Wald test of the group x segment interaction; the Bulgaria case (pre / test / post) and the effect without Bulgaria; boost success by level band | `tables/seg_*`, `figures/seg_*` |
 | `07_easter_eggs.R` | Data anomalies and unexpected findings, with a test where it applies (purchases by hour, active players by weekday, D1 / D7 / D30 retention). `egg_summary.csv` lists every finding with its evidence and impact, including the ones found only in `sql/04_easter_eggs.sql` | `tables/egg_*`, `figures/egg_*` |
+| `08_report_figures.R` | Compact versions of two figures for the written report (daily evolution of DAU, conversion and ARPU; Bulgaria vs the other countries), built from the tables of 05 and 06 | `figures/report_*` |
 
 In every figure blue is group A and orange is group B. Figures of the whole game, not split by group, use a neutral grey-blue, so the two group colours never mean anything else.
 
