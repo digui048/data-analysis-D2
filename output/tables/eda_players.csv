@@ -1,0 +1,15 @@
+dimension,value,players,pct
+Country,Bulgaria,5553,39.8
+Country,Germany,1523,10.9
+Country,Greece,4295,30.8
+Country,Italy,1875,13.5
+Country,Norway,694,5
+Sex,Female,7007,50.3
+Sex,Male,6933,49.7
+Age group,18-24,2368,17
+Age group,25-34,7744,55.6
+Age group,35-44,2900,20.8
+Age group,45+,928,6.7
+Sign-up period,Post-test (Oct-Dec),7628,54.7
+Sign-up period,Pre-test (Jan-May),2048,14.7
+Sign-up period,Test (Jun-Sep),4264,30.6

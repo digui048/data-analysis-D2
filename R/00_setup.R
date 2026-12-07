@@ -71,6 +71,9 @@ text_dark    <- "#191919"
 text_light   <- "#666666"
 grid_color   <- "#e6e6e6"
 band_color   <- "#efefef"
+# Plots of the whole game (not split by group) use one neutral colour, so
+# blue and orange always mean group A and group B
+neutral_color <- "#4d5b6a"
 
 theme_set(
   theme_minimal(base_size = 11) +
