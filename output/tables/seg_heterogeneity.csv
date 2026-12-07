@@ -1,0 +1,21 @@
+dimension,kpi,chi2,df,p_value,p_holm
+Country,Boost usage rate,29.86,4,5.23e-6,9.94e-5
+Country,Boost success rate,6.64,4,0.156,1
+Country,Conversion (share of payers),1.28,4,0.865,1
+Country,ARPU,16.5,4,0.00241,0.041
+Country,Active days,4.02,4,0.404,1
+Sex,Boost usage rate,1.43,1,0.231,1
+Sex,Boost success rate,0.14,1,0.71,1
+Sex,Conversion (share of payers),1.03,1,0.311,1
+Sex,ARPU,0.78,1,0.378,1
+Sex,Active days,0.64,1,0.424,1
+Age group,Boost usage rate,2.15,3,0.542,1
+Age group,Boost success rate,0.82,3,0.845,1
+Age group,Conversion (share of payers),3.76,3,0.289,1
+Age group,ARPU,0.76,3,0.86,1
+Age group,Active days,0.23,3,0.972,1
+Joined,Boost usage rate,2.58,1,0.108,1
+Joined,Boost success rate,38.38,1,5.83e-10,1.17e-8
+Joined,Conversion (share of payers),5.51,1,0.019,0.303
+Joined,ARPU,9.39,1,0.00218,0.0392
+Joined,Active days,0.4,1,0.525,1
