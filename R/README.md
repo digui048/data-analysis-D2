@@ -8,8 +8,9 @@ Statistical analysis of the A/B test. Open `data-analysis-D2.Rproj` in RStudio (
 | `01_load_data.R` | Loads the 5 exports, runs the consistency checks and builds `player_period` and `test_players` | `tables/data_checks.csv` |
 | `02_kpi_overview.R` | KPI tables by group and period, same as `sql/02_kpis.sql` (both must give the same numbers) | `tables/kpi_*.csv` |
 | `03_eda.R` | Exploratory analysis: growth, players, difficulty curve, revenue | `figures/eda_*` |
-| `04_ab_test.R` | A/B tests on the test period: p-values, confidence intervals, effect sizes | `tables/ab_*`, `figures/ab_*` |
-| `05_time_effects.R` | Pre / test / post comparison (difference-in-differences) and monthly evolution | `tables/time_*`, `figures/time_*` |
+| `functions_stats.R` | Shared test functions used by 04, 05 and 06 (sourced by them, not run on its own) | - |
+| `04_ab_test.R` | A/B tests on the test period: balance and pre-period (A/A) checks, p-values with Holm correction, confidence intervals, effect sizes, level-adjusted odds ratio and minimum detectable effects | `tables/ab_*`, `figures/ab_*` |
+| `05_time_effects.R` | Pre / test / post difference-in-differences, monthly and weekly evolution, trend inside the test, net revenue after the reset and boost stockpiling | `tables/time_*`, `figures/time_*` |
 | `06_segments.R` | Effect by country, sex, age and level | `tables/seg_*`, `figures/seg_*` |
 | `07_easter_eggs.R` | Data anomalies and unexpected findings | `tables/egg_*`, `figures/egg_*` |
 
@@ -26,3 +27,15 @@ Main objects available after `source("R/01_load_data.R")`:
 | `daily` | day and group |
 | `level_stats` | level, group, period and boost use |
 | `transactions` | purchase |
+
+## Statistical tests
+
+The unit of analysis is always the **player**: attempts of the same player are not independent, so testing on attempts would overstate the evidence. `functions_stats.R` has one function per kind of KPI, and all of them return a row with the same columns (value and CI per group, difference and its CI, lift %, p-value, effect size), so the results can be stacked and corrected together with Holm.
+
+| Function | KPI type | Test | Effect size |
+|---|---|---|---|
+| `compare_props()` | Share of players with a 0/1 outcome (conversion, retention) | Two-proportion z-test | Cohen's h |
+| `compare_means()` | Mean of a per-player value (revenue, active days) | Welch t-test, Mann-Whitney U as robust check, bootstrap CI | Cohen's d |
+| `compare_ratio()` | Pooled rate over attempts (boost success, boost usage) | Binomial GLM on player counts with robust (sandwich) SE, bootstrap CI resampling players | Cohen's h, odds ratio |
+
+Bootstrap uses 2,000 resamples and `set.seed(2020)` (set in `00_setup.R`), so the results are reproducible. `05_time_effects.R` also fits `lm(y ~ group * period)` with standard errors clustered by player for the difference-in-differences.
