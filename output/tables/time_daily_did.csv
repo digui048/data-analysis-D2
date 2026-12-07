@@ -1,0 +1,11 @@
+kpi,term,gap_before,estimate,ci_low,ci_high,p_value
+Conversion rate (payers / DAU),Change of the daily A - B gap during the test,-0.0158,0.0999,0.0946,0.1051,1.6499999999999995e-119
+Conversion rate (payers / DAU),Change of the daily A - B gap after the reset,-0.0158,0.0148,0.0112,0.0185,2.88e-14
+ARPU (revenue / DAU),Change of the daily A - B gap during the test,-0.1657,1.591,1.4639,1.718,5.669999999999998e-76
+ARPU (revenue / DAU),Change of the daily A - B gap after the reset,-0.1657,0.1593,0.066,0.2526,8.73e-4
+ARPPU (revenue / payers),Change of the daily A - B gap during the test,1.1381,0.8326,-1.0997,2.7648,0.397
+ARPPU (revenue / payers),Change of the daily A - B gap after the reset,1.1381,-0.9806,-2.8133,0.8521,0.293
+Boost usage rate,Change of the daily A - B gap during the test,-0.0041,0.054,0.0421,0.0659,3.85e-17
+Boost usage rate,Change of the daily A - B gap after the reset,-0.0041,0.0661,0.0533,0.079,4.01e-21
+Boost success rate,Change of the daily A - B gap during the test,-0.0204,0.1717,0.1475,0.196,8.07e-35
+Boost success rate,Change of the daily A - B gap after the reset,-0.0204,0.0494,0.0269,0.0719,2.05e-5

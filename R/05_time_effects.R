@@ -5,10 +5,12 @@
 #   1. Difference-in-differences (pre / test / post): change of the A-B
 #      gap when the boost was changed and when it was reset, controlling
 #      for any difference the groups already had before the test
-#   2. Monthly and weekly evolution of the A-B gap
-#   3. Trend inside the test: does the effect fade (novelty effect)?
-#   4. Net revenue: was revenue created or only brought forward?
-#   5. Boost stock: do A players keep using boosts after the reset
+#   2. Monthly evolution of the A-B gap (player-level tests per month)
+#   3. Daily evolution: DAU, conversion, ARPU and ARPPU per day, and
+#      tests on the daily A-B gap
+#   4. Trend inside the test: does the effect fade (novelty effect)?
+#   5. Net revenue: was revenue created or only brought forward?
+#   6. Boost stock: do A players keep using boosts after the reset
 #      without buying them?
 #
 # Output: output/tables/time_*.csv, output/figures/time_*.png
@@ -113,21 +115,130 @@ time_monthly <- lapply(sort(unique(pm$month)), function(m) {
                                       month < "2020-10" ~ "test",
                                       TRUE ~ "post")))
 
-# Weekly evolution from the daily table (whole population)
-time_weekly <- daily %>%
-  mutate(week = as.Date(cut(day, "week", start.on.monday = TRUE))) %>%
-  group_by(week, test_group) %>%
-  summarise(boost_attempts = sum(boost_attempts), boost_successes = sum(boost_successes),
-            attempts = sum(attempts), revenue = sum(revenue), player_days = sum(dau)) %>%
+
+# ---------------------------------------------------------------------
+# 3. Daily evolution (whole population, one value per day and group)
+#    DAU        = players with at least one session that day
+#    Conversion = paying players / DAU
+#    ARPU       = revenue / DAU      (revenue per daily active user)
+#    ARPPU      = revenue / paying players
+#    The series start on the first day with at least 50 active players in
+#    both groups: the game was launched country by country and January
+#    is too small to give stable daily rates. 2020-12-31 is left out: it
+#    has sign-ups but no sessions (the data stop on 2020-12-30).
+#    The 7-day moving averages are ratios of 7-day sums and are computed
+#    inside each period, so they never mix days with and without the
+#    stronger boost.
+# ---------------------------------------------------------------------
+daily_vars <- c(dau                = "Daily active players (DAU)",
+                revenue            = "Revenue per day",
+                conversion         = "Conversion rate (payers / DAU)",
+                arpu               = "ARPU (revenue / DAU)",
+                arppu              = "ARPPU (revenue / payers)",
+                boost_usage_rate   = "Boost usage rate",
+                boost_success_rate = "Boost success rate")
+
+daily_start <- daily %>%
+  filter(dau >= 50) %>%
+  count(day) %>%
+  filter(n == 2) %>%
+  pull(day) %>%
+  min()
+
+roll7 <- function(x) as.numeric(stats::filter(x, rep(1, 7), sides = 2))
+
+time_daily <- daily %>%
+  filter(day >= daily_start, dau > 0) %>%
+  arrange(test_group, day) %>%
+  group_by(test_group, period) %>%
+  mutate(
+    conversion            = payers / dau,
+    arpu                  = revenue / dau,
+    arppu                 = safe_div(revenue, payers),
+    boost_usage_rate      = boost_attempts / attempts,
+    boost_success_rate    = safe_div(boost_successes, boost_attempts),
+    dau_7d                = roll7(dau) / 7,
+    conversion_7d         = roll7(payers) / roll7(dau),
+    arpu_7d               = roll7(revenue) / roll7(dau),
+    arppu_7d              = roll7(revenue) / roll7(payers),
+    boost_usage_rate_7d   = roll7(boost_attempts) / roll7(attempts),
+    boost_success_rate_7d = roll7(boost_successes) / roll7(boost_attempts)
+  ) %>%
   ungroup() %>%
-  mutate(boost_success_rate = boost_successes / boost_attempts,
-         boost_usage_rate   = boost_attempts / attempts,
-         arpdau             = revenue / player_days) %>%
-  filter(week >= as.Date("2020-02-03"))   # January has too few players
+  select(day, period, test_group, dau, payers, revenue, all_of(names(daily_vars)), ends_with("_7d"))
+
+# The moving averages need consecutive days: no day can be missing
+n_days <- as.integer(max(time_daily$day) - daily_start) + 1
+stopifnot(all(table(time_daily$test_group) == n_days))
+
+# Tests on the daily A - B gap, per period. Each day gives one paired
+# value (A and B on the same day). Consecutive days are correlated, so
+# the mean gap uses Newey-West standard errors (7 lags = one week); the
+# Wilcoxon signed-rank test is a robust check that does not depend on
+# a few extreme days. The same players appear on many days, so these
+# tests complement the player-level tests of 04_ab_test.R, they do not
+# replace them. Revenue per day is included because the per-DAU rates
+# also move when DAU falls (the two groups have the same size, so their
+# daily revenue can be compared directly).
+daily_wide <- time_daily %>%
+  select(day, period, test_group, all_of(names(daily_vars))) %>%
+  pivot_wider(names_from = test_group, values_from = all_of(names(daily_vars)))
+
+daily_gap <- function(v) {
+  daily_wide %>%
+    transmute(day, period, a = .data[[paste0(v, "_A")]], b = .data[[paste0(v, "_B")]], gap = a - b) %>%
+    filter(!is.na(gap))
+}
+
+hac <- function(model) NeweyWest(model, lag = 7, prewhite = FALSE)
+
+time_daily_tests <- lapply(names(daily_vars), function(v) {
+  daily_gap(v) %>%
+    group_by(period) %>%
+    group_modify(function(d, ...) {
+      m <- lm(gap ~ 1, data = d)
+      ct <- coeftest(m, vcov. = hac(m))
+      ci <- coefci(m, vcov. = hac(m))
+      tibble(days = nrow(d), mean_a = mean(d$a), mean_b = mean(d$b),
+             diff = ct[1, "Estimate"], ci_low = ci[1, 1], ci_high = ci[1, 2],
+             p_value = ct[1, "Pr(>|t|)"],
+             p_wilcoxon = wilcox.test(d$a, d$b, paired = TRUE, exact = FALSE)$p.value,
+             days_a_higher_pct = 100 * mean(d$a > d$b))
+    }) %>%
+    ungroup() %>%
+    mutate(kpi = daily_vars[[v]], .before = 1)
+}) %>%
+  bind_rows() %>%
+  mutate(lift_pct     = 100 * diff / mean_b,
+         lift_ci_low  = 100 * ci_low / mean_b,
+         lift_ci_high = 100 * ci_high / mean_b) %>%
+  group_by(period) %>%
+  mutate(p_holm = p.adjust(p_value, method = "holm")) %>%
+  ungroup()
+
+# Daily difference-in-differences: gap ~ period, so the coefficients are
+# the change of the daily gap in the test and after the reset compared
+# with the gap before the test. Only for the rates: DAU and revenue per
+# day grow ~10 times during the year, so a change of their absolute gap
+# would mostly reflect the growth (their relative gap per period is in
+# time_daily_tests).
+daily_did_terms <- c(periodtest = "Change of the daily A - B gap during the test",
+                     periodpost = "Change of the daily A - B gap after the reset")
+
+time_daily_did <- lapply(setdiff(names(daily_vars), c("dau", "revenue")), function(v) {
+  m <- lm(gap ~ period, data = daily_gap(v))
+  ct <- coeftest(m, vcov. = hac(m))
+  ci <- coefci(m, vcov. = hac(m))
+  tibble(kpi = daily_vars[[v]], term = unname(daily_did_terms),
+         gap_before = coef(m)[["(Intercept)"]],
+         estimate = ct[names(daily_did_terms), "Estimate"],
+         ci_low = ci[names(daily_did_terms), 1], ci_high = ci[names(daily_did_terms), 2],
+         p_value = ct[names(daily_did_terms), "Pr(>|t|)"])
+}) %>% bind_rows()
 
 
 # ---------------------------------------------------------------------
-# 3. Trend inside the test: does the A - B gap shrink month after month?
+# 4. Trend inside the test: does the A - B gap shrink month after month?
 #    Player-month rates, month index 0-3 (June-September), SE clustered
 #    by player. The interaction is the monthly change of the gap.
 # ---------------------------------------------------------------------
@@ -163,7 +274,7 @@ time_lift_test <- time_monthly %>%
 
 
 # ---------------------------------------------------------------------
-# 4. Net revenue: players who lived the test, revenue during the test and
+# 5. Net revenue: players who lived the test, revenue during the test and
 #    after the reset. If A only bought earlier (stockpiling), the post
 #    period should compensate part of the test gain.
 #    Placebo: players who joined after the reset never had the stronger
@@ -189,7 +300,7 @@ time_net_revenue <- bind_rows(
 
 
 # ---------------------------------------------------------------------
-# 5. Boost stock
+# 6. Boost stock
 #    Boosts can only be obtained by buying them: before the test, the
 #    players who used a boost are exactly the players who paid (326 = 326).
 #    So the number of boosted attempts per purchase tells if players are
@@ -257,50 +368,47 @@ p_periods <- (period_plot("Boost success rate", TRUE) + period_plot("Boost usage
   theme(legend.position = "bottom")
 save_plot(p_periods, "time_period_means", width = 8, height = 6.5)
 
-# Monthly evolution with 95% CI
-monthly_long <- groups_long(time_monthly, month_date, kpi)
-
-monthly_plot <- function(kpi_name, percent) {
-  # Points in the middle of their month, so the band covers exactly Jun-Sep
-  d <- monthly_long %>% filter(kpi == kpi_name) %>% mutate(month_mid = month_date + 14)
-  ggplot(d, aes(x = month_mid, y = value, colour = test_group, fill = test_group)) +
-    test_period_band(label = FALSE) +
-    geom_ribbon(aes(ymin = low, ymax = high), alpha = 0.15, colour = NA) +
-    geom_line(linewidth = 0.7) +
-    geom_point(size = 1.4) +
-    scale_color_group() + scale_fill_group() +
-    scale_x_date(breaks = as.Date(sprintf("2020-%02d-15", seq(2, 12, 2))), date_labels = "%b") +
-    scale_y_continuous(labels = if (percent) label_percent(accuracy = 1) else label_number()) +
-    labs(title = kpi_name, x = NULL, y = NULL) +
-    theme(plot.title = element_text(size = 10.5))
-}
-
-p_monthly <- (monthly_plot("Boost success rate", TRUE) + monthly_plot("Boost usage rate", TRUE) +
-                monthly_plot("ARPU", FALSE) + monthly_plot("Active days", FALSE)) +
-  plot_layout(ncol = 2, guides = "collect") +
-  plot_annotation(title = "Monthly evolution by group (grey band = test period)",
-                  subtitle = "Players active in each month, 95% CI") &
-  theme(legend.position = "bottom")
-save_plot(p_monthly, "time_monthly", width = 8, height = 6.5)
-
-# Weekly boost success and revenue per daily active player
-weekly_plot <- function(var, title, percent) {
-  ggplot(time_weekly, aes(x = week, y = .data[[var]], colour = test_group)) +
+# Daily evolution: thin line = value of the day, thick line = 7-day
+# moving average inside each period (it breaks at the period limits)
+daily_plot <- function(var, format, cap = NULL) {
+  labels <- switch(format,
+                   percent = label_percent(accuracy = 1),
+                   money   = label_number(accuracy = 0.01),
+                   number  = label_comma())
+  p <- ggplot(time_daily, aes(x = day, colour = test_group)) +
     test_period_band() +
-    geom_line(linewidth = 0.7) +
+    geom_line(aes(y = .data[[var]]), linewidth = 0.25, alpha = 0.4) +
+    geom_line(aes(y = .data[[paste0(var, "_7d")]]), linewidth = 0.8, na.rm = TRUE) +
     scale_color_group() +
-    scale_x_date(breaks = seq(as.Date("2020-02-01"), as.Date("2020-12-01"), by = "month"),
+    scale_x_date(breaks = seq(as.Date("2020-03-01"), as.Date("2020-12-01"), by = "month"),
                  date_labels = "%b") +
-    scale_y_continuous(labels = if (percent) label_percent(accuracy = 1) else label_number(accuracy = 0.01)) +
-    labs(title = title, x = NULL, y = NULL) +
+    scale_y_continuous(labels = labels) +
+    labs(title = daily_vars[[var]], x = NULL, y = NULL) +
     theme(plot.title = element_text(size = 10.5))
+  # A few days with one big purchase would flatten the rest of the series
+  if (!is.null(cap)) p <- p + coord_cartesian(ylim = c(0, cap))
+  p
 }
 
-p_weekly <- (weekly_plot("boost_success_rate", "Boost success rate per week", TRUE) /
-               weekly_plot("arpdau", "Revenue per daily active player (ARPDAU) per week", FALSE)) +
-  plot_layout(guides = "collect") &
+arppu_cap <- quantile(time_daily$arppu, 0.995, na.rm = TRUE)
+
+p_daily_money <- (daily_plot("conversion", "percent") /
+                    daily_plot("arpu", "money") /
+                    daily_plot("arppu", "money", cap = arppu_cap)) +
+  plot_layout(guides = "collect") +
+  plot_annotation(title = "Daily monetisation by group",
+                  subtitle = "Thin line: value of each day. Thick line: 7-day moving average within each period") &
   theme(legend.position = "bottom")
-save_plot(p_weekly, "time_weekly", width = 8, height = 6)
+save_plot(p_daily_money, "time_daily_monetisation", width = 8, height = 8)
+
+p_daily_play <- (daily_plot("dau", "number") /
+                   daily_plot("boost_usage_rate", "percent") /
+                   daily_plot("boost_success_rate", "percent")) +
+  plot_layout(guides = "collect") +
+  plot_annotation(title = "Daily activity and boost use by group",
+                  subtitle = "Thin line: value of each day. Thick line: 7-day moving average within each period") &
+  theme(legend.position = "bottom")
+save_plot(p_daily_play, "time_daily_activity", width = 8, height = 8)
 
 # Net revenue of the players who lived the test
 net_plot_df <- time_net_revenue %>%
@@ -351,8 +459,17 @@ save_table(mutate(time_did, across(c(estimate, ci_low, ci_high), ~ round(.x, 4))
 save_table(mutate(time_period_means, across(c(mean, se, ci_low, ci_high), ~ round(.x, 4))),
            "time_period_means")
 save_table(readable_results(time_monthly), "time_monthly")
-save_table(mutate(time_weekly, across(c(boost_success_rate, boost_usage_rate, arpdau), ~ round(.x, 4))),
-           "time_weekly")
+save_table(mutate(time_daily, across(c(revenue, arpu, arppu, ends_with("_7d")), ~ round(.x, 4)),
+                  across(c(conversion, boost_usage_rate, boost_success_rate), ~ round(.x, 4))),
+           "time_daily")
+save_table(mutate(time_daily_tests,
+                  across(c(mean_a, mean_b, diff, ci_low, ci_high), ~ round(.x, 4)),
+                  across(c(lift_pct, lift_ci_low, lift_ci_high, days_a_higher_pct), ~ round(.x, 1)),
+                  across(c(p_value, p_wilcoxon, p_holm), ~ signif(.x, 3))),
+           "time_daily_tests")
+save_table(mutate(time_daily_did, across(c(gap_before, estimate, ci_low, ci_high), ~ round(.x, 4)),
+                  p_value = signif(p_value, 3)),
+           "time_daily_did")
 save_table(mutate(time_trend_test, across(-kpi, ~ signif(.x, 4))), "time_trend_test")
 save_table(readable_results(time_lift_test), "time_lift_test")
 save_table(readable_results(time_net_revenue), "time_net_revenue")
@@ -364,6 +481,15 @@ cat("\n== Difference-in-differences ==\n")
 show(time_did %>% transmute(sample, kpi, term, estimate = signif(estimate, 3),
                             ci = sprintf("[%.4g, %.4g]", ci_low, ci_high),
                             p = fmt_p(p_value), p_holm = fmt_p(p_holm)))
+cat("\n== Daily A - B gap by period (mean of the days, Newey-West CI) ==\n")
+show(time_daily_tests %>% transmute(kpi, period, days, A = signif(mean_a, 4), B = signif(mean_b, 4),
+                                    lift = sprintf("%+.1f%% [%+.1f, %+.1f]", lift_pct, lift_ci_low, lift_ci_high),
+                                    p = fmt_p(p_value), p_wilcoxon = fmt_p(p_wilcoxon),
+                                    days_a_higher = paste0(round(days_a_higher_pct), "%")))
+cat("\n== Daily difference-in-differences ==\n")
+show(time_daily_did %>% transmute(kpi, term, gap_before = signif(gap_before, 3),
+                                  change = sprintf("%+.4g [%+.4g, %+.4g]", estimate, ci_low, ci_high),
+                                  p = fmt_p(p_value)))
 cat("\n== Lift of A over B per test month ==\n")
 show(time_lift_test %>% transmute(month, kpi, lift = sprintf("%+.1f%% [%+.1f, %+.1f]", lift_pct, lift_ci_low, lift_ci_high), p = fmt_p(p_value)))
 cat("\n== Trend inside the test ==\n"); show(time_trend_test)

@@ -6,11 +6,11 @@ Statistical analysis of the A/B test. Open `data-analysis-D2.Rproj` in RStudio (
 |---|---|---|
 | `00_setup.R` | Packages (installed if missing), paths, test dates, plot style and helpers | - |
 | `01_load_data.R` | Loads the 5 exports, runs the consistency checks and builds `player_period` and `test_players` | `tables/data_checks.csv` |
-| `02_kpi_overview.R` | KPI tables by group and period, same as `sql/02_kpis.sql` (both must give the same numbers) | `tables/kpi_*.csv` |
+| `02_kpi_overview.R` | KPI tables by group and period, by month and by day, same as `sql/02_kpis.sql` (both must give the same numbers) | `tables/kpi_*.csv` |
 | `03_eda.R` | Exploratory analysis: growth, players, difficulty curve, revenue | `figures/eda_*` |
 | `functions_stats.R` | Shared test functions used by 04, 05 and 06 (sourced by them, not run on its own) | - |
 | `04_ab_test.R` | A/B tests on the test period: balance and pre-period (A/A) checks, p-values with Holm correction, confidence intervals, effect sizes, level-adjusted odds ratio and minimum detectable effects | `tables/ab_*`, `figures/ab_*` |
-| `05_time_effects.R` | Pre / test / post difference-in-differences, monthly and weekly evolution, trend inside the test, net revenue after the reset and boost stockpiling | `tables/time_*`, `figures/time_*` |
+| `05_time_effects.R` | Pre / test / post difference-in-differences, monthly tests, daily evolution of DAU, conversion, ARPU and ARPPU with tests on the daily gap, trend inside the test, net revenue after the reset and boost stockpiling | `tables/time_*`, `figures/time_*` |
 | `06_segments.R` | Effect by country, sex, age and level | `tables/seg_*`, `figures/seg_*` |
 | `07_easter_eggs.R` | Data anomalies and unexpected findings | `tables/egg_*`, `figures/egg_*` |
 
@@ -39,3 +39,5 @@ The unit of analysis is always the **player**: attempts of the same player are n
 | `compare_ratio()` | Pooled rate over attempts (boost success, boost usage) | Binomial GLM on player counts with robust (sandwich) SE, bootstrap CI resampling players | Cohen's h, odds ratio |
 
 Bootstrap uses 2,000 resamples and `set.seed(2020)` (set in `00_setup.R`), so the results are reproducible. `05_time_effects.R` also fits `lm(y ~ group * period)` with standard errors clustered by player for the difference-in-differences.
+
+The time series are shown **by day** (one value per day and group, with a 7-day moving average). In `05_time_effects.R` each day is a paired observation (A and B on the same day): the mean daily gap per period uses Newey-West standard errors (7 lags) because consecutive days are correlated, with a Wilcoxon signed-rank test as robust check. The same players appear on many days, so these daily tests complement the player-level tests, they do not replace them.
