@@ -1,0 +1,5 @@
+population,kpi,value_a,value_a_low,value_a_high,value_b,value_b_low,value_b_high,diff,ci_low,ci_high,p_boot,period
+Pre-test (Jan-May),Boosted attempts per purchase,5.886,4.869,7.14,4.638,3.866,5.62,1.248,-0.173,2.708,0.087,pre
+Test (Jun-Sep),Boosted attempts per purchase,3.679,3.389,3.989,7.3,6.638,7.99,-3.62,-4.354,-2.906,0,test
+"Post-test, players who lived the test",Boosted attempts per purchase,16.029,14.392,17.849,10.202,9.505,10.983,5.826,3.994,7.837,0,post
+"Post-test, players who joined later",Boosted attempts per purchase,4.796,4.399,5.223,4.332,3.965,4.749,0.464,-0.139,1.035,0.122,post

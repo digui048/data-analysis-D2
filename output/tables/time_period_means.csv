@@ -1,0 +1,43 @@
+period,test_group,n,mean,se,kpi,ci_low,ci_high
+pre,A,152,0.4671,0.0234,Boost success rate,0.4212,0.513
+pre,B,174,0.4729,0.0227,Boost success rate,0.4284,0.5175
+test,A,864,0.6025,0.0098,Boost success rate,0.5832,0.6217
+test,B,561,0.3861,0.0112,Boost success rate,0.3643,0.408
+post,A,1341,0.3788,0.007,Boost success rate,0.365,0.3925
+post,B,1229,0.3871,0.0083,Boost success rate,0.3707,0.4034
+pre,A,1027,0.0736,0.0071,Boost usage rate,0.0597,0.0876
+pre,B,1021,0.0855,0.0076,Boost usage rate,0.0706,0.1005
+test,A,2982,0.2048,0.0068,Boost usage rate,0.1914,0.2182
+test,B,3054,0.0946,0.0047,Boost usage rate,0.0854,0.1039
+post,A,6418,0.1366,0.004,Boost usage rate,0.1288,0.1444
+post,B,6516,0.0969,0.0033,Boost usage rate,0.0905,0.1034
+pre,A,1002,0.3543,0.008,Success rate without boost,0.3387,0.3699
+pre,B,988,0.3743,0.0088,Success rate without boost,0.3571,0.3916
+test,A,2637,0.3469,0.0052,Success rate without boost,0.3366,0.3571
+test,B,2920,0.3226,0.0046,Success rate without boost,0.3137,0.3316
+post,A,5817,0.335,0.0035,Success rate without boost,0.3281,0.3419
+post,B,6189,0.3284,0.0034,Success rate without boost,0.3217,0.3351
+pre,A,1027,0.148,0.0111,Conversion (share of payers),0.1263,0.1697
+pre,B,1021,0.1704,0.0118,Conversion (share of payers),0.1473,0.1935
+test,A,2982,0.2891,0.0083,Conversion (share of payers),0.2728,0.3053
+test,B,3054,0.1824,0.007,Conversion (share of payers),0.1687,0.1961
+post,A,6418,0.1842,0.0048,Conversion (share of payers),0.1747,0.1937
+post,B,6516,0.1834,0.0048,Conversion (share of payers),0.174,0.1928
+pre,A,1027,3.5374,0.5414,Revenue per active month,2.4762,4.5985
+pre,B,1021,4.0915,0.6076,Revenue per active month,2.9007,5.2823
+test,A,2982,14.0532,0.6984,Revenue per active month,12.6843,15.422
+test,B,3054,5.5015,0.4237,Revenue per active month,4.6711,6.3319
+post,A,6418,4.6487,0.2476,Revenue per active month,4.1635,5.134
+post,B,6516,5.5298,0.3074,Revenue per active month,4.9274,6.1322
+pre,A,1027,6.6726,0.1508,Active days per month,6.3771,6.9681
+pre,B,1021,6.4299,0.1548,Active days per month,6.1265,6.7334
+test,A,2982,6.4508,0.0879,Active days per month,6.2786,6.623
+test,B,3054,7.6827,0.1023,Active days per month,7.4822,7.8832
+post,A,6418,7.2619,0.0705,Active days per month,7.1236,7.4001
+post,B,6516,8.1382,0.0776,Active days per month,7.9861,8.2904
+pre,A,1027,17.1561,0.6109,Level attempts per month,15.9588,18.3534
+pre,B,1021,16.2917,0.5883,Level attempts per month,15.1387,17.4447
+test,A,2982,18.8007,0.5088,Level attempts per month,17.8036,19.7979
+test,B,3054,25.7519,0.5819,Level attempts per month,24.6114,26.8924
+post,A,6418,24.8216,0.4275,Level attempts per month,23.9836,25.6595
+post,B,6516,31.2123,0.5123,Level attempts per month,30.2082,32.2164

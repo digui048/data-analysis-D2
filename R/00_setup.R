@@ -25,6 +25,8 @@ suppressWarnings(suppressPackageStartupMessages(
 ))
 
 options(dplyr.summarise.inform = FALSE, scipen = 999, width = 120)
+# English month names in date axes, whatever the language of the computer
+invisible(Sys.setlocale("LC_TIME", "C"))
 set.seed(2020)
 
 
