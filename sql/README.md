@@ -7,9 +7,9 @@ MySQL 8 scripts (tested on MySQL Server 8.4), run in this order:
 | `00_setup.sql` | Explains how to load the dump and checks the row counts |
 | `01_cleaning.sql` | Builds `users_clean`, `sessions_clean`, `levels_clean`, `transactions_clean` (dummy rows removed, group / period / month added) |
 | `02_kpis.sql` | KPI overview by group (A/B) and period (pre / test / post) for the report, plus the monthly and daily evolution (DAU, conversion, ARPU, ARPPU) |
-| `03_exports.sql` | The 5 analysis tables exported to `data/processed/` |
+| `03_exports.sql` | The 6 analysis tables exported to `data/processed/` (the 6th, daily by country, is only for Tableau) |
 | `04_easter_eggs.sql` | Data quality problems and unexpected findings |
-| `export_csv.sh` | Runs the 5 queries of `03_exports.sql` and writes the CSV files |
+| `export_csv.sh` | Runs all the queries of `03_exports.sql` and writes the CSV files |
 
 The scripts do not name a schema: they run on the **active schema** of the editor (DBeaver / MySQL Workbench) or on the database given to the `mysql` client. We use a local MySQL server with a `delivery2` schema. The university server (`citmalumnes.upc.es`) does not let students create databases, so there the scripts have to run on your personal schema instead.
 
@@ -50,5 +50,6 @@ Exporting by hand from DBeaver also works: run each query of `03_exports.sql` wi
 | EXPORT 3 | `daily_kpis.csv` | 727 |
 | EXPORT 4 | `level_stats.csv` | 2,050 |
 | EXPORT 5 | `transactions.csv` | 26,029 |
+| EXPORT 6 | `daily_country.csv` | 3,416 |
 
 If a file has a different number of rows, something went wrong in the cleaning step. `R/01_load_data.R` checks all of this automatically.

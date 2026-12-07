@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =====================================================================
 # export_csv.sh
-# Runs the 5 queries of sql/03_exports.sql with the mysql command-line
+# Runs all the queries of sql/03_exports.sql with the mysql command-line
 # client and saves each result as CSV in data/processed/.
 # Alternative to exporting them one by one from DBeaver / Workbench.
 #

@@ -254,3 +254,86 @@ select
     after_session_end
 from transactions_clean
 order by transaction_id;
+
+
+-- ---------------------------------------------------------------------
+-- EXPORT 6 -> data/processed/daily_country.csv
+-- Same as EXPORT 3, also split by country: one row per day, group and
+-- country. For the Tableau daily dashboard with a country filter. The
+-- counts of all countries add up to daily_kpis.csv.
+-- ---------------------------------------------------------------------
+with days as (
+    select s.session_date as day, s.test_group, u.country
+    from sessions_clean s
+    join users_clean u on u.user_id = s.player_id
+    union
+    select date_created, test_group, country from users_clean
+),
+nu as (
+    select date_created as day, test_group, country, count(*) as new_players
+    from users_clean
+    group by date_created, test_group, country
+),
+se as (
+    select
+        s.session_date as day,
+        s.test_group,
+        u.country,
+        count(distinct s.player_id) as dau,
+        count(*) as sessions,
+        round(sum(s.duration_sec) / 60, 2) as playtime_min
+    from sessions_clean s
+    join users_clean u on u.user_id = s.player_id
+    group by s.session_date, s.test_group, u.country
+),
+lv as (
+    select
+        l.session_date as day,
+        l.test_group,
+        u.country,
+        count(*) as attempts,
+        sum(l.is_success) as successes,
+        sum(l.used_boost) as boost_attempts,
+        sum(l.used_boost * l.is_success) as boost_successes
+    from levels_clean l
+    join users_clean u on u.user_id = l.player_id
+    group by l.session_date, l.test_group, u.country
+),
+tr as (
+    select
+        t.session_date as day,
+        t.test_group,
+        u.country,
+        count(*) as transactions,
+        count(distinct t.player_id) as payers,
+        sum(t.price) as revenue
+    from transactions_clean t
+    join users_clean u on u.user_id = t.player_id
+    group by t.session_date, t.test_group, u.country
+)
+select
+    d.day,
+    d.test_group,
+    d.country,
+    case
+        when d.day < '2020-06-01' then 'pre'
+        when d.day < '2020-10-01' then 'test'
+        else 'post'
+    end as period,
+    coalesce(nu.new_players, 0) as new_players,
+    coalesce(se.dau, 0) as dau,
+    coalesce(se.sessions, 0) as sessions,
+    coalesce(se.playtime_min, 0) as playtime_min,
+    coalesce(lv.attempts, 0) as attempts,
+    coalesce(lv.successes, 0) as successes,
+    coalesce(lv.boost_attempts, 0) as boost_attempts,
+    coalesce(lv.boost_successes, 0) as boost_successes,
+    coalesce(tr.transactions, 0) as transactions,
+    coalesce(tr.payers, 0) as payers,
+    coalesce(tr.revenue, 0) as revenue
+from days d
+left join nu on nu.day = d.day and nu.test_group = d.test_group and nu.country = d.country
+left join se on se.day = d.day and se.test_group = d.test_group and se.country = d.country
+left join lv on lv.day = d.day and lv.test_group = d.test_group and lv.country = d.country
+left join tr on tr.day = d.day and tr.test_group = d.test_group and tr.country = d.country
+order by d.day, d.test_group, d.country;
