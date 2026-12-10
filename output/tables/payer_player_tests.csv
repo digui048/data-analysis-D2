@@ -1,0 +1,17 @@
+payer_type,family,kpi,test,n_a,n_b,value_a,value_a_low,value_a_high,value_b,value_b_low,value_b_high,diff,ci_low,ci_high,lift_pct,lift_ci_low,lift_ci_high,p_value,p_robust,odds_ratio,effect_size,effect_measure,magnitude,p_holm
+Payer,,Active days in the test,Welch t-test (bootstrap CI),862,557,23.9211,22.5673,25.2749,34.1813,32.192,36.1707,-10.2602,-12.7143,-7.9866,-30,-37.2,-23.4,1.78e-16,1.86e-17,,-0.4716,Cohen's d,small,1.87e-15
+Payer,,Share of days active since joining,Welch t-test (bootstrap CI),862,557,0.3039,0.2925,0.3153,0.3898,0.3745,0.4052,-0.086,-0.1056,-0.0664,-22.1,-27.1,-17,4.35e-18,7.11e-20,,-0.488,Cohen's d,small,5.65e-17
+Payer,,Level attempts,Welch t-test (bootstrap CI),862,557,63.1926,56.5338,69.8514,125.386,113.5195,137.2525,-62.1934,-75.8126,-48.5216,-49.6,-60.5,-38.7,1.59e-18,5.71e-28,,-0.5255,Cohen's d,medium,2.23e-17
+Payer,,Level success rate,"Binomial GLM, robust SE (bootstrap CI)",862,557,0.3448,0.325,0.3659,0.2458,0.2341,0.2594,0.099,0.0741,0.1233,40.3,30.1,50.2,1.7e-16,,1.6146,0.2177,Cohen's h,small,1.87e-15
+Payer,,Success rate without boost,"Binomial GLM, robust SE (bootstrap CI)",519,426,0.2145,0.2003,0.2312,0.2081,0.1963,0.2214,0.0064,-0.0136,0.0274,3.1,-6.6,13.2,0.533,,1.0393,0.0157,Cohen's h,negligible,1
+Payer,,Levels cleared per active day,Welch t-test (bootstrap CI),862,557,0.823,0.8052,0.8408,0.8173,0.7955,0.8391,0.0057,-0.0212,0.0345,0.7,-2.6,4.2,0.693,0.711,,0.0214,Cohen's d,negligible,1
+Payer,,Played again after the test,Two-proportion z-test,862,557,0.9629,0.9481,0.9736,0.9928,0.9817,0.9972,-0.0299,-0.0444,-0.0155,-3,-4.5,-1.6,4.61e-4,,0.1876,-0.2181,Cohen's h,small,0.00323
+Payer,,Active days after the test,Welch t-test (bootstrap CI),862,557,30.3852,29.0684,31.7019,40.2567,38.5367,41.9768,-9.8716,-12.0125,-7.8467,-24.5,-29.8,-19.5,1.42e-18,3.31e-18,,-0.4915,Cohen's d,small,2.13e-17
+Non-payer,,Active days in the test,Welch t-test (bootstrap CI),2120,2497,17.6047,16.7896,18.4198,21.2535,20.3867,22.1203,-3.6488,-4.8531,-2.3851,-17.2,-22.8,-11.2,1.96e-9,7.44e-5,,-0.1755,Cohen's d,negligible,1.76e-8
+Non-payer,,Share of days active since joining,Welch t-test (bootstrap CI),2120,2497,0.2479,0.2398,0.2559,0.2989,0.2905,0.3073,-0.0511,-0.0624,-0.0397,-17.1,-20.9,-13.3,1.06e-17,2.91e-16,,-0.2517,Cohen's d,small,1.27e-16
+Non-payer,,Level attempts,Welch t-test (bootstrap CI),2120,2497,64.0698,59.061,69.0786,79.5583,74.653,84.4636,-15.4885,-22.7707,-8.7109,-19.5,-28.6,-10.9,1.51e-5,0.0012,,-0.1273,Cohen's d,negligible,1.21e-4
+Non-payer,,Level success rate,"Binomial GLM, robust SE (bootstrap CI)",2120,2497,0.2138,0.206,0.2229,0.218,0.2122,0.2245,-0.0042,-0.0145,0.0065,-1.9,-6.6,3,0.44,,0.9755,-0.0102,Cohen's h,negligible,1
+Non-payer,,Success rate without boost,"Binomial GLM, robust SE (bootstrap CI)",2118,2494,0.2138,0.2055,0.2228,0.218,0.212,0.2241,-0.0042,-0.0145,0.0069,-1.9,-6.7,3.2,0.444,,0.9757,-0.0101,Cohen's h,negligible,1
+Non-payer,,Levels cleared per active day,Welch t-test (bootstrap CI),2120,2497,0.6152,0.6,0.6305,0.6337,0.6195,0.6479,-0.0184,-0.0386,0.0024,-2.9,-6.1,0.4,0.0831,0.0217,,-0.0511,Cohen's d,negligible,0.499
+Non-payer,,Played again after the test,Two-proportion z-test,2120,2497,0.8604,0.845,0.8745,0.8706,0.8569,0.8832,-0.0103,-0.03,0.0095,-1.2,-3.5,1.1,0.308,,0.9155,-0.0301,Cohen's h,negligible,1
+Non-payer,,Active days after the test,Welch t-test (bootstrap CI),2120,2497,22.4495,21.5871,23.3119,28.37,27.5065,29.2336,-5.9205,-7.1395,-4.7003,-20.9,-25.2,-16.6,2.9000000000000004e-21,1.23e-18,,-0.2791,Cohen's d,small,4.64e-20

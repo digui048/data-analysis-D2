@@ -1,0 +1,17 @@
+kpi,payer_type,term,gap_before,b_before,estimate,ci_low,ci_high,p_value,p_holm
+Active players per 100 players (DAU rate),Payer,Change of the daily A - B gap during the test,-1.894,37.03,-5.604,-9.152,-2.057,0.002052,0.01231
+Active players per 100 players (DAU rate),Payer,Change of the daily A - B gap after the reset,-1.894,37.03,-8.954,-11.43,-6.482,6.816e-12,7.498e-11
+Active players per 100 players (DAU rate),Non-payer,Change of the daily A - B gap during the test,-2.014,31.07,-2.273,-4.43,-0.1172,0.03884,0.1165
+Active players per 100 players (DAU rate),Non-payer,Change of the daily A - B gap after the reset,-2.014,31.07,-4.492,-5.939,-3.045,2.91e-9,2.91e-8
+Level success rate,Payer,Change of the daily A - B gap during the test,-0.03388,0.379,0.1289,0.1103,0.1476,1.5519999999999998e-33,2.484e-32
+Level success rate,Payer,Change of the daily A - B gap after the reset,-0.03388,0.379,0.07065,0.05357,0.08772,8.717e-15,1.133e-13
+Level success rate,Non-payer,Change of the daily A - B gap during the test,-0.01445,0.3037,0.00727,-0.003599,0.01814,0.1891,0.3783
+Level success rate,Non-payer,Change of the daily A - B gap after the reset,-0.01445,0.3037,0.02727,0.01619,0.03836,2.033e-6,1.626e-5
+Success rate without boost,Payer,Change of the daily A - B gap during the test,-0.02716,0.3494,0.0291,0.005164,0.05303,0.01734,0.06935
+Success rate without boost,Payer,Change of the daily A - B gap after the reset,-0.02716,0.3494,0.03498,0.01079,0.05917,0.004734,0.02367
+Success rate without boost,Non-payer,Change of the daily A - B gap during the test,-0.01427,0.3035,0.007151,-0.003685,0.01799,0.1951,0.3783
+Success rate without boost,Non-payer,Change of the daily A - B gap after the reset,-0.01427,0.3035,0.02844,0.01734,0.03954,7.721e-7,6.949e-6
+Boost usage rate,Payer,Change of the daily A - B gap during the test,-0.06819,0.2978,0.2121,0.1794,0.2448,1.951e-30,2.926e-29
+Boost usage rate,Payer,Change of the daily A - B gap after the reset,-0.06819,0.2978,0.1868,0.1566,0.217,3.113e-28,4.358e-27
+Boost usage rate,Non-payer,Change of the daily A - B gap during the test,-0.001784,0.001844,0.001487,7.609e-4,0.002214,7.015e-5,4.911e-4
+Boost usage rate,Non-payer,Change of the daily A - B gap after the reset,-0.001784,0.001844,-0.005427,-0.006861,-0.003994,8.726e-13,1.047e-11

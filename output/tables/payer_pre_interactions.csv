@@ -1,0 +1,2 @@
+kpi,measure,payers,payers_low,payers_high,payers_p,non_payers,non_payers_low,non_payers_high,non_payers_p,ratio_of_ratios,ror_low,ror_high,p_interaction
+Active days in the test,Rate ratio A / B,0.9671,0.8678,1.078,0.5458,0.8656,0.8095,0.9256,2.406e-5,0.895,0.7879,1.017,0.08791
