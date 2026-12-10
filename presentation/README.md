@@ -28,6 +28,19 @@ its sheet and cell range. The numbers come from `output/tables/` and match the r
 
 Total about 9:20, which leaves some margin under the 10 minutes. Dídac speaks for about 3:25, Mario for 3:20 and Ton for 2:35.
 
+Four extra sheets are not tied to a slide yet. They can back up an answer in the questions or replace a visual:
+
+- `ARPPU test period`: revenue per paying player during the test, A vs B with 95% CI (+55.5%), and the same before and after the test.
+  Also daily ARPPU (7-day average) for the whole year, for a line chart: A's payers spent 14% more on each day they paid and paid on 37% more days.
+- `Boosts used`: how many boosts each group used, per period and by day. One boost used is one level attempt played with a boost
+  (`usedBoost = True`), the only boost data in the levels table. Per daily active player A used 33% more boosts during the test.
+- `DAU payers vs non-payers`: active players per 100 players of each group, by day, for payers (bought during the test) and non-payers.
+  During the test A's payers were active on 22% fewer of their days and its non-payers on 17% fewer, although non-payers never used the boost.
+- `Success payers vs non-payers`: level success rate by day for the same groups. Only A's payers won more (34.5% vs 24.6%);
+  A's non-payers won as often as B's. Together with the DAU sheet it tests the two explanations for the loss of play (boredom or pay to win).
+
+Their numbers come from `R/10_presentation_extras.R` and `R/11_payers.R`, except daily ARPPU, which comes from `R/05_time_effects.R` (`time_daily.csv`).
+
 ## Building the visuals
 
 1. Open `presentation_tables.xlsx` and follow the `Guide` sheet. Use blue `#257DE0` for A and orange `#F47230` for B in every chart.
