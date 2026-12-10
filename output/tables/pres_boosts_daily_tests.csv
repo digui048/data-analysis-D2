@@ -1,0 +1,7 @@
+kpi,period,days,mean_a,mean_b,diff,ci_low,ci_high,p_value,p_wilcoxon,days_a_higher_pct,lift_pct,lift_ci_low,lift_ci_high
+Boosts per daily active player,pre,111,0.2042,0.2141,-0.009907,-0.03273,0.01291,0.3915,0.2093,47.75,-4.627,-15.28,6.031
+Boosts per daily active player,test,122,0.5001,0.375,0.125,0.1024,0.1477,9.977000000000001e-20,0,96.72,33.34,27.29,39.39
+Boosts per daily active player,post,91,0.6133,0.4377,0.1756,0.1452,0.206,2.713e-19,2.22e-16,100,40.12,33.17,47.07
+Boosts used per day,pre,111,34.79,36.67,-1.874,-5.346,1.598,0.2872,0.2892,46.85,-5.111,-14.58,4.359
+Boosts used per day,test,122,243.2,227.7,15.53,-6.695,37.76,0.1691,0.001082,64.75,6.823,-2.941,16.59
+Boosts used per day,post,91,759.5,647.2,112.4,86.27,138.5,2.994e-13,1.554e-15,93.41,17.37,13.33,21.4
