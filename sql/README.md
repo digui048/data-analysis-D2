@@ -7,7 +7,7 @@ MySQL 8 scripts (tested on MySQL Server 8.4), run in this order:
 | `00_setup.sql` | Explains how to load the dump and checks the row counts |
 | `01_cleaning.sql` | Builds `users_clean`, `sessions_clean`, `levels_clean`, `transactions_clean` (dummy rows removed, group / period / month added) |
 | `02_kpis.sql` | KPI overview by group (A/B) and period (pre / test / post) for the report, plus the monthly and daily evolution (DAU, conversion, ARPU, ARPPU) |
-| `03_exports.sql` | The 6 analysis tables exported to `data/processed/` (the 6th, daily by country, is only for Tableau) |
+| `03_exports.sql` | The 7 analysis tables exported to `data/processed/` (the 6th, daily by country, is only for Tableau; the 7th, daily by payer type, is only for `R/11_payers.R`) |
 | `04_easter_eggs.sql` | Data quality problems and unexpected findings |
 | `export_csv.sh` | Runs all the queries of `03_exports.sql` and writes the CSV files |
 
@@ -51,5 +51,6 @@ Exporting by hand from DBeaver also works: run each query of `03_exports.sql` wi
 | EXPORT 4 | `level_stats.csv` | 2,050 |
 | EXPORT 5 | `transactions.csv` | 26,029 |
 | EXPORT 6 | `daily_country.csv` | 3,416 |
+| EXPORT 7 | `daily_payer.csv` | 1,442 |
 
 If a file has a different number of rows, something went wrong in the cleaning step. `R/01_load_data.R` checks all of this automatically.

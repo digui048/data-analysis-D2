@@ -337,3 +337,89 @@ left join se on se.day = d.day and se.test_group = d.test_group and se.country =
 left join lv on lv.day = d.day and lv.test_group = d.test_group and lv.country = d.country
 left join tr on tr.day = d.day and tr.test_group = d.test_group and tr.country = d.country
 order by d.day, d.test_group, d.country;
+
+
+-- ---------------------------------------------------------------------
+-- EXPORT 7 -> data/processed/daily_payer.csv
+-- Daily activity of the A/B population (players with at least one
+-- session during the test), split into payers (at least one purchase
+-- between 2020-06-01 and 2020-09-30) and non-payers. One row per day,
+-- group and payer type with activity. Used to see which players play
+-- less in group A (R/11_payers.R).
+-- ---------------------------------------------------------------------
+with tp as (
+    select distinct player_id, test_group
+    from sessions_clean
+    where period = 'test'
+),
+test_payers as (
+    select distinct player_id
+    from transactions_clean
+    where period = 'test'
+),
+pl as (
+    select
+        tp.player_id,
+        tp.test_group,
+        case when p.player_id is null then 'Non-payer' else 'Payer' end as payer_type
+    from tp
+    left join test_payers p on p.player_id = tp.player_id
+),
+se as (
+    select
+        s.session_date as day,
+        pl.test_group,
+        pl.payer_type,
+        count(distinct s.player_id) as dau,
+        count(*) as sessions,
+        round(sum(s.duration_sec) / 60, 2) as playtime_min
+    from sessions_clean s
+    join pl on pl.player_id = s.player_id
+    group by s.session_date, pl.test_group, pl.payer_type
+),
+lv as (
+    select
+        l.session_date as day,
+        pl.test_group,
+        pl.payer_type,
+        count(*) as attempts,
+        sum(l.is_success) as successes,
+        sum(l.used_boost) as boost_attempts,
+        sum(l.used_boost * l.is_success) as boost_successes
+    from levels_clean l
+    join pl on pl.player_id = l.player_id
+    group by l.session_date, pl.test_group, pl.payer_type
+),
+tr as (
+    select
+        t.session_date as day,
+        pl.test_group,
+        pl.payer_type,
+        count(*) as transactions,
+        sum(t.price) as revenue
+    from transactions_clean t
+    join pl on pl.player_id = t.player_id
+    group by t.session_date, pl.test_group, pl.payer_type
+)
+select
+    se.day,
+    se.test_group,
+    se.payer_type,
+    case
+        when se.day < '2020-06-01' then 'pre'
+        when se.day < '2020-10-01' then 'test'
+        else 'post'
+    end as period,
+    se.dau,
+    se.sessions,
+    se.playtime_min,
+    coalesce(lv.attempts, 0) as attempts,
+    coalesce(lv.successes, 0) as successes,
+    coalesce(lv.boost_attempts, 0) as boost_attempts,
+    coalesce(lv.boost_successes, 0) as boost_successes,
+    coalesce(tr.transactions, 0) as transactions,
+    coalesce(tr.revenue, 0) as revenue
+from se
+left join lv on lv.day = se.day and lv.test_group = se.test_group and lv.payer_type = se.payer_type
+left join tr on tr.day = se.day and tr.test_group = se.test_group and tr.payer_type = se.payer_type
+order by se.day, se.test_group, se.payer_type;
