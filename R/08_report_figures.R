@@ -44,13 +44,10 @@ p_report_daily <- (
                       label_percent(accuracy = 1), show_x = FALSE) /
     report_daily_plot("arpu", "ARPU (revenue / DAU)", label_number(accuracy = 0.1))
 ) +
-  plot_layout(guides = "collect") +
-  plot_annotation(
-    title = "A earns much more per player during the test, but its player base stops growing",
-    subtitle = "Thin line: each day. Thick line: 7-day moving average within each period"
-  ) &
+  plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
-save_plot(p_report_daily, "report_daily", width = 7.5, height = 6)
+# No title: the caption in the report explains the figure
+save_plot(p_report_daily, "report_daily", width = 7.5, height = 5.6)
 
 
 # ---------------------------------------------------------------------
@@ -76,11 +73,9 @@ p_report_bulgaria <- ggplot(bg_long, aes(x = period, y = value, fill = test_grou
   scale_fill_group() +
   scale_x_discrete(labels = c(pre = "Pre-test", test = "Test", post = "Post-test")) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.2)), labels = NULL) +
-  labs(title = "Bulgaria, the biggest and lowest-spending market, explains most of the extra boost use",
-       subtitle = "Players active in each period, 95% CI. Before the test both groups behaved the same",
-       x = NULL, y = NULL) +
+  labs(x = NULL, y = NULL) +
   theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 90),
         panel.grid.major = element_blank())
-save_plot(p_report_bulgaria, "report_bulgaria", width = 7.5, height = 4.2)
+save_plot(p_report_bulgaria, "report_bulgaria", width = 7.5, height = 3.8)
 
 cat("Report figures saved in", fig_dir, "\n")
