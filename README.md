@@ -48,7 +48,7 @@ delivery2_data.sql ──► MySQL 8.4 local ──► sql/ cleaning + KPIs ─�
 1. **SQL** (`sql/`): load the dump, build clean tables, compute KPIs and export the analysis tables as CSV to `data/processed/`. See [`sql/README.md`](sql/README.md).
 2. **R** (`R/`): descriptive analysis and statistical tests on the exported CSVs. Figures and tables are saved in `output/`.
 3. **Tableau** (`tableau/`): dashboards built on the same CSVs, following the step-by-step guide in [`tableau/README.md`](tableau/README.md).
-4. **Report** (`report/`): final written report, [`Delivery2_Report.docx`](report/Delivery2_Report.docx) (Word, 8 pages).
+4. **Report** (`report/`): final written report, [`Delivery2_Report.docx`](report/Delivery2_Report.docx) (Word, 5 pages).
 5. **Presentation** (`presentation/`): 10-minute deck with speaker notes and the Excel data for its tables and charts. See [`presentation/README.md`](presentation/README.md).
 
 ## Repository structure
