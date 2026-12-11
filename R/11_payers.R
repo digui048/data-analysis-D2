@@ -339,13 +339,10 @@ p_payer <- (
     (payer_panel("success_rate_7d", "Payer", "Payers: level success rate", pct1, TRUE) |
        payer_panel("success_rate_7d", "Non-payer", "Non-payers: level success rate", pct1, TRUE))
 ) +
-  plot_layout(guides = "collect") +
-  plot_annotation(
-    title = "In A both payers and non-payers play less, but only the payers win more",
-    subtitle = "Players active in the test. Payer = bought during the test. 7-day average within each period"
-  ) &
+  plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
-save_plot(p_payer, "payer_daily", width = 7.5, height = 5.2)
+# No title: the caption in the report explains the figure
+save_plot(p_payer, "payer_daily", width = 7.5, height = 4.6)
 
 
 # ---------------------------------------------------------------------
